@@ -121,3 +121,8 @@ TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
 
+# Platform
+TARGET_BOARD_PLATFORM := mt6899
+
+# Properties
+
