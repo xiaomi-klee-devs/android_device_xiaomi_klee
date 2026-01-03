@@ -219,3 +219,6 @@ BOARD_AVB_SYSTEM_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_VENDOR_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_VENDOR_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 
+# Inherit the proprietary files
+include vendor/xiaomi/klee/BoardConfigVendor.mk
+-include device/xiaomi/klee-miuicamera/BoardConfig.mk
