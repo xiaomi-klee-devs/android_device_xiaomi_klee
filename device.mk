@@ -34,3 +34,13 @@ PRODUCT_CHARACTERISTICS := nosdcard
 
 # Shipping API level
 
+# Soong namespaces
+PRODUCT_SOONG_NAMESPACES += \
+    $(DEVICE_PATH) \
+    hardware/google/interfaces \
+    hardware/lineage/interfaces/power-libperfmgr \
+    hardware/mediatek \
+    hardware/mediatek/libmtkperf_client \
+    hardware/mediatek/wlan/wifi_hal \
+    hardware/xiaomi
+
