@@ -170,3 +170,7 @@ PRODUCT_PACKAGES += \
 # Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# Fastboot
+PRODUCT_PACKAGES += \
+    fastbootd
+
