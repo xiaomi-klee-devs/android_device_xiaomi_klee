@@ -188,3 +188,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
+# fstab
+PRODUCT_PACKAGES += \
+    fstab.mt6899 \
+    fstab.mt6899.vendor_ramdisk
+
