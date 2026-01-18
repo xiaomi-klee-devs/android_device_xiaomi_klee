@@ -258,3 +258,7 @@ PRODUCT_PACKAGES += \
     SettingsResOverlayKlee \
     SystemUIOverlayKlee \
 
+# Parts
+PRODUCT_PACKAGES += \
+    XiaomiParts
+
