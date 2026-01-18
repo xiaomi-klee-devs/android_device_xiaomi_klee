@@ -225,3 +225,5 @@ PRODUCT_COPY_FILES += \
 # Media
 PRODUCT_COPY_FILES += \
 
+# MiuiCamera
+
