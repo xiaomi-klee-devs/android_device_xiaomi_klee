@@ -227,3 +227,9 @@ PRODUCT_COPY_FILES += \
 
 # MiuiCamera
 
+# MM
+PRODUCT_PACKAGES += \
+    init.zram.rc
+
+PRODUCT_COPY_FILES += \
+
