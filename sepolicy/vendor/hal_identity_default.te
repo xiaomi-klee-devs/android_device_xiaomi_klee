@@ -1,0 +1,2 @@
+allow hal_identity_default teei_client_device:chr_file { ioctl read write open };
+
