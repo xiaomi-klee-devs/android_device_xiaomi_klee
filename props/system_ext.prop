@@ -1,0 +1,15 @@
+# Audio
+ro.audio.silent=0
+ro.audio.flinger_standbytime_ms=2000
+ro.audio.ihaladaptervendorextension_enabled=true
+ro.audio.usb.period_us=16000
+ro.camera.sound.forced=0
+
+# Bluetooth
+persist.bluetooth.a2dp_offload.coex_buf_count=3
+ro.vendor.mtk_telephony_add_on_policy=0
+ro.vendor.vodata_support=1
+# Wifi
+wifi.direct.interface=p2p0
+wifi.interface=wlan0
+wifi.tethering.interface=ap0
