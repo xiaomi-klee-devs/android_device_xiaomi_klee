@@ -24,6 +24,7 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.os.IBinder
 import android.util.Log
+import androidx.preference.PreferenceManager
 import vendor.xiaomi.hw.touchfeature.ITouchFeature
 
 class TouchSamplingService : Service() {

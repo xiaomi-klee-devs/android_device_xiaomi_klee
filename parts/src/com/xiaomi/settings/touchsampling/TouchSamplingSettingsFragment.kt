@@ -21,6 +21,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.preference.Preference
+import androidx.preference.SwitchPreferenceCompat
 import com.xiaomi.settings.R
 
 
