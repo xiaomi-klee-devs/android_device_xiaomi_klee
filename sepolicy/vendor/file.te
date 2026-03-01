@@ -1,0 +1,35 @@
+# Audio
+type audio_socket, file_type;
+type fs16xx_device, dev_type;
+type sound_device, dev_type, mlstrustedobject;
+type sysfs_re25_calib, fs_type, sysfs_type;
+type sysfs_fsm_re25, fs_type, sysfs_type;
+type sysfs_fsm_f0, fs_type, sysfs_type;
+
+# Camera
+type camera_persist_file, file_type;
+type vendor_camera_data_file, data_file_type, file_type;
+type vendor_camera_update_db_file, file_type, vendor_file_type;
+type procfs_memory, proc_type, fs_type;
+
+# CIT
+type vendor_cit_data_file, data_file_type, file_type;
+
+# Display
+type vendor_displayfeature_device, dev_type;
+type vendor_displayfeature_sysfs, fs_type, sysfs_type;
+type vendor_persist_display_file, file_type;
+type vendor_display_data_file, data_file_type, file_type;
+
+# Fingerprint
+type vendor_fingerprint_sysfs, sysfs_type, fs_type;
+
+# Power
+type vendor_touchfeature_device, dev_type;
+
+# Trusted Execution Environment (TEE)
+
+# Touch
+type sysfs_touch_hostprocess, fs_type, sysfs_type;
+type hal_touchfeature_xiaomi_default, domain;
+type hal_touchfeature_xiaomi_default_exec, exec_type, file_type, vendor_file_type;

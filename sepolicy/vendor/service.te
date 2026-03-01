@@ -1,0 +1,26 @@
+# Display
+type vendor_hal_displayfeature_service, protected_service, service_manager_type;
+
+# Dolby
+type hal_aidl_dms_service, protected_service, service_manager_type, hal_service_type;
+
+# Fido
+type hal_mfidoca_service, protected_service, service_manager_type;
+
+# Fingerprint
+type vendor_hal_fingerprint_service_xiaomi, service_manager_type;
+
+# ID manager
+type hal_idmanager_service, protected_service, service_manager_type, hal_service_type;
+
+# Mlipay
+type hal_mlipay_service, protected_service, service_manager_type, hal_service_type;
+
+# Mtdservice
+type hal_mtdservice_service, protected_service, service_manager_type, hal_service_type;
+
+# Sensor
+type vendor_hal_citsensorservice_xiaomi_service, protected_service, service_manager_type, hal_service_type;
+
+# Touchfeature
+type hal_touchfeature_xiaomi_service, hal_service_type, protected_service, service_manager_type;

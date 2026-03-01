@@ -1,0 +1,24 @@
+# Audio
+allow system_app fs16xx_device:chr_file rw_file_perms;
+allow system_app sysfs_fsm_re25:file rw_file_perms;
+allow system_app sysfs_fsm_f0:file rw_file_perms;
+allow system_app vendor_cit_data_file:dir write;
+rw_dir_file(system_app, vendor_cit_data_file)
+
+# Fingerprint
+get_prop(system_app, vendor_fingerprint_prop)
+
+# DisplayFeature
+hal_client_domain(system_app, vendor_hal_displayfeature)
+binder_call(system_app, vendor_hal_displayfeature)
+
+# TouchFeature
+hal_client_domain(system_app, hal_touchfeature_xiaomi)
+binder_call(system_app, hal_touchfeature_xiaomi)
+allow system_app hal_touchfeature_xiaomi_service:service_manager find;
+
+# Thermal
+rw_dir_file(system_app, sysfs_therm)
+
+# CPU
+allow system_app proc_stat:file { read open getattr };

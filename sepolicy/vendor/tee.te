@@ -1,0 +1,4 @@
+
+allow tee nfc_device:chr_file { ioctl open read write };
+
+allow tee proc_mitee_log:file { read getattr open };
