@@ -342,6 +342,10 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
 
+# VNDK
+PRODUCT_PACKAGES += \
+    vndservicemanager
+
 # WiFi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
