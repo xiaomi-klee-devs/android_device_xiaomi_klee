@@ -1,3 +1,6 @@
+# Audio
+vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default    u:object_r:hal_audio_service:s0
+
 # Camera
 vendor.xiaomi.hardware.aidlbgservice.IBGService/default           u:object_r:hal_camera_service:s0
 vendor.xiaomi.hardware.camera.injection.ICameraInjectionService/default u:object_r:hal_camera_service:s0
