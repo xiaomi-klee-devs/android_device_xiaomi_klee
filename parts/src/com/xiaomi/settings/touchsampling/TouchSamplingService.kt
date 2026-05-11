@@ -102,6 +102,9 @@ class TouchSamplingService : Service() {
             override fun onReceive(context: Context, intent: Intent) {
                 if (Intent.ACTION_USER_PRESENT == intent.action || Intent.ACTION_SCREEN_ON == intent.action) {
                     Log.d(TAG, "Screen turned on or device unlocked. Reapplying touch sampling rate.")
+                    // Drop the dedup state so the modes are actually written again,
+                    // touch modes may have been reset across suspend/resume.
+                    mLastAppliedState = -1
                 }
             }
         }
@@ -150,6 +153,8 @@ class TouchSamplingService : Service() {
     private fun applyTouchSamplingRate(state: Int) {
         try {
             if (mTouchFeature != null) {
+                // A/B test: super report (202) only. Skip game mode (0), active (1),
+                // tolerance (3), up threshold (2) and edge filter (7).
                 mTouchFeature!!.setTouchMode(0, 202, state)
             }
         } catch (e: Exception) {

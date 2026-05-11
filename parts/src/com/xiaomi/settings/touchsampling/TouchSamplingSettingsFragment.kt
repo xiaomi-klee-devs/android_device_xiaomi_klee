@@ -29,13 +29,19 @@ import com.xiaomi.settings.R
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 
+        mPrefs = requireActivity().getSharedPreferences(SHAREDHTSR, Context.MODE_PRIVATE)
+
+        mHTSRPreference = findPreference(HTSR_ENABLE_KEY)
+        mAutoEnablePreference = findPreference(HTSR_AUTO_ENABLE_KEY)
 
         val htsrEnabled = mPrefs!!.getBoolean(HTSR_STATE, false)
         mHTSRPreference?.isChecked = htsrEnabled
+        mHTSRPreference?.onPreferenceChangeListener = this
 
         if (htsrEnabled) {
             startTouchSamplingService(true)
         }
+        mChooseAppsPreference?.setOnPreferenceClickListener {
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {

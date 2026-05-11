@@ -134,3 +134,6 @@ genfscon sysfs /devices/virtual/touch/touch_dev/touch_irq_no u:object_r:sysfs_to
 
 # USB
 genfscon sysfs /devices/platform/rt-pd-manager/typec/port0                         u:object_r:sysfs_usb_nonplat:s0
+
+# Charging Control
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/input_suspend u:object_r:vendor_sysfs_chargecontrol:s0

@@ -27,6 +27,7 @@ import androidx.preference.SwitchPreferenceCompat
     }
 
         val installedApps = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
+                }
             }
         }
     }
@@ -34,6 +35,8 @@ import androidx.preference.SwitchPreferenceCompat
     private val savedAutoApps: Set<String>
         get() = PreferenceManager.getDefaultSharedPreferences(requireContext())
 
+
+    }
 
     companion object {
         const val PREF_AUTO_APPS = "game_bar_auto_apps"

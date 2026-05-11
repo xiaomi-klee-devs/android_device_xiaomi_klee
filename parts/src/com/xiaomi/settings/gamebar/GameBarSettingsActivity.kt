@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2025 kenrow214
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,6 +36,17 @@ class GameBarSettingsActivity : CollapsingToolbarBaseActivity() {
             )
             startActivityForResult(intent, OVERLAY_PERMISSION_REQUEST_CODE)
         }
+
+        if (savedInstanceState == null) {
+            supportFragmentManager
+                .beginTransaction()
+                .replace(
+                    com.android.settingslib.collapsingtoolbar.R.id.content_frame,
+                    GameBarFragment(),
+                    TAG_GAME_BAR
+                )
+                .commit()
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -49,6 +61,7 @@ class GameBarSettingsActivity : CollapsingToolbarBaseActivity() {
     }
 
     companion object {
+        private const val TAG_GAME_BAR = "gamebar"
         private const val OVERLAY_PERMISSION_REQUEST_CODE = 1234
     }
 }

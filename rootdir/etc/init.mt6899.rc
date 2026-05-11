@@ -418,6 +418,10 @@ on post-fs-data
 # mirror
     chmod 0666 /dev/uhid
 
+# Charging Control
+    chown system system /sys/class/power_supply/battery/input_suspend
+    chmod 0664 /sys/class/power_supply/battery/input_suspend
+
 # -----------------------
 # Add by MTK
     # Mount mdota

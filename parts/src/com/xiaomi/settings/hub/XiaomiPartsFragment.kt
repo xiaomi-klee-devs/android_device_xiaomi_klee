@@ -14,8 +14,54 @@
  * limitations under the License.
  */
 
+package com.xiaomi.settings.hub
+
 import android.content.Intent
 import android.os.Bundle
 import androidx.preference.Preference
+import com.xiaomi.settings.R
+import com.xiaomi.settings.battery.ChargingControlActivity
+import com.xiaomi.settings.corecontrol.CoreControlActivity
+import com.xiaomi.settings.gamebar.GameBarSettingsActivity
+import com.xiaomi.settings.light.LightSettingsActivity
+import com.xiaomi.settings.touchsampling.TouchSamplingSettingsActivity
+
+class XiaomiPartsFragment : SettingsBasePreferenceFragment() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        setPreferencesFromResource(R.xml.xiaomi_parts, rootKey)
+
+        findPreference<Preference>(KEY_BACKLIGHT)?.setOnPreferenceClickListener {
+            startActivity(Intent(context, LightSettingsActivity::class.java))
+            true
+        }
+
+        findPreference<Preference>(KEY_GAME_BAR)?.setOnPreferenceClickListener {
+            startActivity(Intent(context, GameBarSettingsActivity::class.java))
+            true
+        }
+
+        findPreference<Preference>(KEY_TOUCH_SAMPLING)?.setOnPreferenceClickListener {
+            startActivity(Intent(context, TouchSamplingSettingsActivity::class.java))
+            true
+        }
+
+        findPreference<Preference>(KEY_CORE_CONTROL)?.setOnPreferenceClickListener {
+            startActivity(Intent(context, CoreControlActivity::class.java))
+            true
+        }
+
+        findPreference<Preference>(KEY_CHARGING_CONTROL)?.setOnPreferenceClickListener {
+            startActivity(Intent(context, ChargingControlActivity::class.java))
+            true
+        }
+    }
+
+    companion object {
+        private const val KEY_BACKLIGHT = "parts_backlight"
+        private const val KEY_GAME_BAR = "parts_game_bar"
+        private const val KEY_TOUCH_SAMPLING = "parts_touch_sampling"
+        private const val KEY_CORE_CONTROL = "parts_core_control"
+        private const val KEY_CHARGING_CONTROL = "parts_charging_control"
+    }
+}

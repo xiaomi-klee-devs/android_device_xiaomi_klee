@@ -18,6 +18,12 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
+    <uses-permission android:name="android.permission.MANAGE_NOTIFICATION_LISTENERS" />
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <application
         android:label="@string/app_name"
@@ -39,15 +45,42 @@
             android:exported="false">
         </service>
 
+        <!-- Services -->
+        <service android:name=".battery.ChargingLimitService" />
+
+        <!-- Battery/Charging Activity — Get called by XiaomiPartsFragment -->
+        <activity
+            android:name=".battery.ChargingControlActivity"
+            android:label="@string/charging_control_title"
             android:theme="@style/Theme.SubSettingsBase"
             android:exported="false" />
+
+        <!-- ====================================================== -->
+        <!-- Xiaomi Parts Hub — The only one entry on Settings      -->
+        <!-- ====================================================== -->
         <activity
+            android:name=".hub.XiaomiPartsActivity"
+            android:label="@string/xiaomi_parts_title"
+            android:icon="@drawable/ic_xiaomiparts"
             android:theme="@style/Theme.SubSettingsBase"
             android:exported="true">
             <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
             </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.system" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_xiaomiparts" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/xiaomi_parts_summary" />
         </activity>
 
+        <!-- ====================================================== -->
+        <!-- GameBar — Get called by XiaomiPartsFragment        -->
+        <!-- ====================================================== -->
         <activity
             android:name=".gamebar.GameBarSettingsActivity"
             android:label="@string/game_bar_title"
@@ -58,6 +91,7 @@
         <activity android:name=".gamebar.GameBarAppSelectorActivity" />
         <activity android:name=".gamebar.GameBarAppRemoverActivity" />
 
+        <!-- GameBar Tile Service -->
         <service
             android:name=".gamebar.GameBarTileService"
             android:label="@string/game_bar_tile_label"
@@ -72,6 +106,7 @@
                 android:value="true" />
         </service>
 
+        <!-- GameBar Monitor Service -->
         <service
             android:name=".gamebar.GameBarMonitorService"
             android:exported="false" />
@@ -86,10 +121,15 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </receiver>
 
+        <!-- ====================================================== -->
+        <!-- Touch Sampling — Get called by XiaomiPartsFragment -->
+        <!-- ====================================================== -->
         <activity
             android:name=".touchsampling.TouchSamplingSettingsActivity"
+            android:label="@string/htsr_title"
             android:theme="@style/Theme.SubSettingsBase"
             android:exported="false" />
 
@@ -97,6 +137,7 @@
             android:name=".touchsampling.TouchSamplingService"
             android:permission="android.permission.BIND_JOB_SERVICE"
             android:exported="false" />
+
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
@@ -107,17 +148,43 @@
                 android:value="true" />
         </service>
 
+        <!-- ====================================================== -->
+        <!-- Core Control — Get called by XiaomiPartsFragment   -->
+        <!-- ====================================================== -->
             android:theme="@style/Theme.SubSettingsBase"
+            android:exported="true" />
+        <!-- ====================================================== -->
+        <!-- Backlight — Get called by XiaomiPartsFragment      -->
+        <!-- ====================================================== -->
+        <activity
+            android:name=".light.LightSettingsActivity"
+            android:label="@string/light_settings_title"
             android:theme="@style/Theme.SubSettingsBase"
-            android:exported="false" />
             android:exported="false" />
 
+        <activity android:name=".light.AppSelectorActivity" />
+
+        <service
+            android:name=".light.LightService"
+            android:exported="false" />
+
+        <service
+            android:name=".light.LightNotificationService"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="true">
             <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".light.LightNotificationBootReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
         </receiver>
 
     </application>
