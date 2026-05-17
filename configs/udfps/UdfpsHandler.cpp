@@ -171,6 +171,10 @@ class XiaomiKleeUdfpsHandler : public UdfpsHandler {
         }).detach();
     }
 
+    void onFingerDown(uint32_t /*x*/, uint32_t /*y*/, float /*minor*/, float /*major*/) {
+        if (mAuthSuccess) return;
+        setFingerDown(true);
+    }
 
     void onFingerUp() { setFingerDown(false); }
 
