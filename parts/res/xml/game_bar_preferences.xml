@@ -72,6 +72,7 @@
         android:title="@string/game_bar_category_customization"
         android:dependency="game_bar_enable">
 
+        <com.android.settingslib.widget.SliderPreference
             android:key="game_bar_text_size"
             android:title="@string/game_bar_text_size_title"
             android:summary="@string/game_bar_text_size_summary"
@@ -79,6 +80,7 @@
             android:max="32"
             android:min="12" />
 
+        <com.android.settingslib.widget.SliderPreference
             android:key="game_bar_background_alpha"
             android:title="@string/game_bar_bg_alpha_title"
             android:summary="@string/game_bar_bg_alpha_summary"
@@ -86,6 +88,7 @@
             android:max="255"
             android:min="0" />
 
+        <com.android.settingslib.widget.SliderPreference
             android:key="game_bar_corner_radius"
             android:title="@string/game_bar_corner_radius_title"
             android:summary="@string/game_bar_corner_radius_summary"
@@ -93,6 +96,7 @@
             android:max="100"
             android:min="0" />
 
+        <com.android.settingslib.widget.SliderPreference
             android:key="game_bar_padding"
             android:title="@string/game_bar_padding_title"
             android:summary="@string/game_bar_padding_summary"
@@ -100,6 +104,7 @@
             android:max="64"
             android:min="0" />
 
+        <com.android.settingslib.widget.SliderPreference
             android:key="game_bar_item_spacing"
             android:title="@string/game_bar_item_spacing_title"
             android:summary="@string/game_bar_item_spacing_summary"

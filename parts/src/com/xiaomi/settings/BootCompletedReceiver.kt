@@ -13,8 +13,10 @@ import android.hardware.display.DisplayManager
 import android.os.UserHandle
 import android.util.Log
 import android.view.Display
+import android.view.Display.HdrCapabilities
 import com.xiaomi.settings.battery.ChargingLimitService
 import com.xiaomi.settings.display.ColorService
+import com.xiaomi.settings.touchsampling.TouchSamplingService
 
 /** Everything begins at boot. */
 class BootCompletedReceiver : BroadcastReceiver() {
@@ -31,6 +33,8 @@ class BootCompletedReceiver : BroadcastReceiver() {
     }
 
     private fun onLockedBootCompleted(context: Context) {
+
+
 
 
         }

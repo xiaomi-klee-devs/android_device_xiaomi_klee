@@ -6,6 +6,7 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.MainSwitchPreference
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.xiaomi.settings.R
 
 class LightSettingsFragment : SettingsBasePreferenceFragment(), Preference.OnPreferenceChangeListener {

@@ -19,6 +19,7 @@ package com.xiaomi.settings.hub
 import android.content.Intent
 import android.os.Bundle
 import androidx.preference.Preference
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.xiaomi.settings.R
 import com.xiaomi.settings.battery.ChargingControlActivity
 import com.xiaomi.settings.corecontrol.CoreControlActivity

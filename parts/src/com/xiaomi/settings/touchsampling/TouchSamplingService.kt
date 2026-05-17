@@ -24,7 +24,10 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.os.IBinder
 import android.util.Log
+import android.os.Handler
+import android.os.Looper
 import androidx.preference.PreferenceManager
+import com.xiaomi.settings.gamebar.ForegroundAppDetector
 import vendor.xiaomi.hw.touchfeature.ITouchFeature
 
 class TouchSamplingService : Service() {
@@ -32,6 +35,8 @@ class TouchSamplingService : Service() {
     private var mTouchFeature: ITouchFeature? = null
     private var mScreenUnlockReceiver: BroadcastReceiver? = null
     private var mPreferenceChangeListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
+    private var mHandler: Handler? = null
+    private var mLastAppliedState = -1
 
     override fun onCreate() {
         super.onCreate()
@@ -48,6 +53,9 @@ class TouchSamplingService : Service() {
 
         // Apply the touch sampling rate initially
         applyTouchSamplingRateFromPreferences()
+
+        // Start foreground app polling to support per-app auto-enable
+        startForegroundPolling()
     }
 
     override fun onStartCommand(
@@ -74,6 +82,11 @@ class TouchSamplingService : Service() {
         )
         if (mPreferenceChangeListener != null) {
             sharedPref.unregisterOnSharedPreferenceChangeListener(mPreferenceChangeListener)
+        }
+
+        // Stop the polling handler
+        if (mHandler != null) {
+            mHandler!!.removeCallbacksAndMessages(null)
         }
     }
 
@@ -105,6 +118,7 @@ class TouchSamplingService : Service() {
                     // Drop the dedup state so the modes are actually written again,
                     // touch modes may have been reset across suspend/resume.
                     mLastAppliedState = -1
+                    checkAndApplyPerAppState()
                 }
             }
         }
@@ -152,18 +166,60 @@ class TouchSamplingService : Service() {
      */
     private fun applyTouchSamplingRate(state: Int) {
         try {
+            // Avoid reapplying the same state repeatedly
+            if (mLastAppliedState == state) return
+
             if (mTouchFeature != null) {
                 // A/B test: super report (202) only. Skip game mode (0), active (1),
                 // tolerance (3), up threshold (2) and edge filter (7).
                 mTouchFeature!!.setTouchMode(0, 202, state)
             }
+            mLastAppliedState = state
         } catch (e: Exception) {
             Log.e(TAG, "Failed to set touch sampling state", e)
         }
     }
 
+    private fun startForegroundPolling() {
+        mHandler = Handler(Looper.getMainLooper())
+        val runnable = object : Runnable {
+            override fun run() {
+                try {
+                    checkAndApplyPerAppState()
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error during per-app check", e)
+                }
+                mHandler?.postDelayed(this, 1000)
+            }
+        }
+        mHandler?.post(runnable)
+    }
+
+    private fun checkAndApplyPerAppState() {
+        // Global setting takes precedence
+        val sharedGlobal = getSharedPreferences(
             TouchSamplingSettingsFragment.SHAREDHTSR, Context.MODE_PRIVATE
         )
+        val globalEnabled = sharedGlobal.getBoolean(TouchSamplingSettingsFragment.HTSR_STATE, false)
+        if (globalEnabled) {
+            applyTouchSamplingRate(1)
+            return
+        }
+
+        // Check per-app auto-enable
+        val defaultPref = PreferenceManager.getDefaultSharedPreferences(this)
+        val autoEnable = defaultPref.getBoolean(TouchSamplingSettingsFragment.HTSR_AUTO_ENABLE_KEY, false)
+        if (!autoEnable) {
+            applyTouchSamplingRate(0)
+            return
+        }
+
+        val autoApps = defaultPref.getStringSet(TouchSamplingSettingsFragment.HTSR_APPS_PREF, HashSet()) ?: HashSet()
+        val foreground = ForegroundAppDetector.getForegroundPackageName(this)
+        val enable = autoApps.contains(foreground)
+        applyTouchSamplingRate(if (enable) 1 else 0)
+    }
+
     companion object {
         private const val TAG = "TouchSamplingService"
         private val DEBUG = Log.isLoggable(TAG, Log.DEBUG)

@@ -23,10 +23,13 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.preference.ListPreference
 import androidx.preference.Preference
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.MainSwitchPreference
+import com.android.settingslib.widget.SliderPreference
 import com.xiaomi.settings.R
 
+class GameBarFragment : SettingsBasePreferenceFragment() {
 
     private lateinit var mGameBar: GameBar
     private var mMasterSwitch: MainSwitchPreference? = null
@@ -45,6 +48,11 @@ import com.xiaomi.settings.R
     private var mSingleTapTogglePref: SwitchPreferenceCompat? = null
     private var mLongPressEnablePref: SwitchPreferenceCompat? = null
     private var mLongPressTimeoutPref: ListPreference? = null
+    private var mTextSizePref: SliderPreference? = null
+    private var mBgAlphaPref: SliderPreference? = null
+    private var mCornerRadiusPref: SliderPreference? = null
+    private var mPaddingPref: SliderPreference? = null
+    private var mItemSpacingPref: SliderPreference? = null
     private var mUpdateIntervalPref: ListPreference? = null
     private var mTextColorPref: ListPreference? = null
     private var mTitleColorPref: ListPreference? = null

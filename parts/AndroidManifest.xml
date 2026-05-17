@@ -138,6 +138,13 @@
             android:permission="android.permission.BIND_JOB_SERVICE"
             android:exported="false" />
 
+        <activity android:name=".touchsampling.TouchSamplingAppSelectorActivity" />
+
+        <!-- Touch Sampling Tile Service -->
+        <service
+            android:name=".touchsampling.TouchSamplingTileService"
+            android:label="@string/touch_sampling_tile_label"
+            android:icon="@drawable/ic_touch_sampling_tile"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
@@ -151,8 +158,12 @@
         <!-- ====================================================== -->
         <!-- Core Control — Get called by XiaomiPartsFragment   -->
         <!-- ====================================================== -->
+        <activity
+            android:name=".corecontrol.CoreControlActivity"
+            android:label="@string/core_control_title"
             android:theme="@style/Theme.SubSettingsBase"
             android:exported="true" />
+
         <!-- ====================================================== -->
         <!-- Backlight — Get called by XiaomiPartsFragment      -->
         <!-- ====================================================== -->

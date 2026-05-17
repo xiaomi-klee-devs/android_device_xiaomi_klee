@@ -23,6 +23,8 @@ class TouchSamplingSettingsActivity : CollapsingToolbarBaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
                 .replace(
@@ -30,6 +32,8 @@ class TouchSamplingSettingsActivity : CollapsingToolbarBaseActivity() {
                     TouchSamplingSettingsFragment(),
                     TAG_HTSR
                 )
+                .commit()
+        }
     }
 
     companion object {

@@ -29,8 +29,11 @@ import com.xiaomi.settings.R
 class GameBarAppsAdapter(
     private val packageManager: PackageManager,
     private val apps: List<ApplicationInfo>,
+    private val listener: OnAppClickListener?
 ) : RecyclerView.Adapter<GameBarAppsAdapter.ViewHolder>() {
 
+    interface OnAppClickListener {
+        fun onAppClick(appInfo: ApplicationInfo)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -45,6 +48,7 @@ class GameBarAppsAdapter(
         holder.appPackage.text = appInfo.packageName
         holder.appIcon.setImageDrawable(appInfo.loadIcon(packageManager))
         holder.itemView.setOnClickListener {
+            listener?.onAppClick(appInfo)
         }
     }
 

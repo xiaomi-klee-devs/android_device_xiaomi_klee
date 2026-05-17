@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreferenceCompat
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import java.util.HashSet
 
 class AppSelectorFragment : SettingsBasePreferenceFragment() {
