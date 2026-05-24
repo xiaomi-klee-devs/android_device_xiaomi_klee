@@ -12,6 +12,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from klee device
 $(call inherit-product, device/xiaomi/klee/device.mk)
 
+
+# Device manufacturer
 PRODUCT_DEVICE := klee
 PRODUCT_BRAND := POCO
 PRODUCT_MODEL := 2511FPC34G
