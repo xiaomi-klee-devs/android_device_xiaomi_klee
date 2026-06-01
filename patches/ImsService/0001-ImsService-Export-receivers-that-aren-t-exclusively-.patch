@@ -1,3 +1,4 @@
+From 7733a26f573a48a9d8acd6d7f44a7794c793d9f7 Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
 Date: Thu, 6 Mar 2025 19:27:12 +0530
 Subject: [PATCH] ImsService: Export receivers that aren't exclusively
@@ -12,8 +13,10 @@ Subject: [PATCH] ImsService: Export receivers that aren't exclusively
  smali/com/mediatek/wfo/impl/MwiService.smali                | 6 ++++--
  smali/com/mediatek/wfo/impl/WfcHandler.smali                | 6 ++++--
  smali/com/mediatek/wfo/impl/WifiPdnHandler.smali            | 6 ++++--
+ 8 files changed, 32 insertions(+), 16 deletions(-)
 
 diff --git a/smali/com/mediatek/ims/ImsConfigManager.smali b/smali/com/mediatek/ims/ImsConfigManager.smali
+index 9a9640f..0012455 100644
 --- a/smali/com/mediatek/ims/ImsConfigManager.smali
 +++ b/smali/com/mediatek/ims/ImsConfigManager.smali
 @@ -115,7 +115,7 @@
@@ -37,6 +40,7 @@ diff --git a/smali/com/mediatek/ims/ImsConfigManager.smali b/smali/com/mediatek/
      .line 151
      return-void
 diff --git a/smali/com/mediatek/ims/MtkSuppServExt.smali b/smali/com/mediatek/ims/MtkSuppServExt.smali
+index f0d0906..d480e0e 100644
 --- a/smali/com/mediatek/ims/MtkSuppServExt.smali
 +++ b/smali/com/mediatek/ims/MtkSuppServExt.smali
 @@ -1545,7 +1545,7 @@
@@ -60,6 +64,7 @@ diff --git a/smali/com/mediatek/ims/MtkSuppServExt.smali b/smali/com/mediatek/im
      .line 472
      iget-object v1, p0, Lcom/mediatek/ims/MtkSuppServExt;->mContext:Landroid/content/Context;
 diff --git a/smali/com/mediatek/ims/config/internal/ImsConfigController.smali b/smali/com/mediatek/ims/config/internal/ImsConfigController.smali
+index 7800e3d..e6b5f5e 100644
 --- a/smali/com/mediatek/ims/config/internal/ImsConfigController.smali
 +++ b/smali/com/mediatek/ims/config/internal/ImsConfigController.smali
 @@ -267,7 +267,7 @@
@@ -83,6 +88,7 @@ diff --git a/smali/com/mediatek/ims/config/internal/ImsConfigController.smali b/
      .line 153
      iget-object v4, p0, Lcom/mediatek/ims/config/internal/ImsConfigController;->mRilAdapter:Lcom/mediatek/ims/ril/ImsCommandsInterface;
 diff --git a/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali b/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali
+index 566d92e..f9fb1f7 100644
 --- a/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali
 +++ b/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali
 @@ -1972,7 +1972,7 @@
@@ -106,6 +112,7 @@ diff --git a/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali b/smali/com
      .line 878
      .end local v0    # "filter":Landroid/content/IntentFilter;
 diff --git a/smali/com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali b/smali/com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali
+index aab7b89..2b0383c 100644
 --- a/smali/com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali
 +++ b/smali/com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali
 @@ -220,7 +220,7 @@
@@ -129,6 +136,7 @@ diff --git a/smali/com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali b/sma
      goto :goto_0
  
 diff --git a/smali/com/mediatek/wfo/impl/MwiService.smali b/smali/com/mediatek/wfo/impl/MwiService.smali
+index e30abc9..2da05d4 100644
 --- a/smali/com/mediatek/wfo/impl/MwiService.smali
 +++ b/smali/com/mediatek/wfo/impl/MwiService.smali
 @@ -132,7 +132,7 @@
@@ -155,8 +163,10 @@ diff --git a/smali/com/mediatek/wfo/impl/MwiService.smali b/smali/com/mediatek/w
      .line 125
      .end local v2    # "multiSimConfigChanged":Landroid/content/IntentFilter;
 diff --git a/smali/com/mediatek/wfo/impl/WfcHandler.smali b/smali/com/mediatek/wfo/impl/WfcHandler.smali
+index 3ba700a..d79d719 100644
 --- a/smali/com/mediatek/wfo/impl/WfcHandler.smali
 +++ b/smali/com/mediatek/wfo/impl/WfcHandler.smali
+@@ -3304,7 +3304,7 @@
  .end method
  
  .method private registerForBroadcast()V
@@ -165,6 +175,7 @@ diff --git a/smali/com/mediatek/wfo/impl/WfcHandler.smali b/smali/com/mediatek/w
  
      .line 580
      new-instance v0, Landroid/content/IntentFilter;
+@@ -3342,7 +3342,9 @@
  
      iget-object v2, p0, Lcom/mediatek/wfo/impl/WfcHandler;->mReceiver:Landroid/content/BroadcastReceiver;
  
@@ -176,6 +187,7 @@ diff --git a/smali/com/mediatek/wfo/impl/WfcHandler.smali b/smali/com/mediatek/w
      .line 592
      return-void
 diff --git a/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali b/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali
+index 93585a0..6a5b536 100644
 --- a/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali
 +++ b/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali
 @@ -3557,7 +3557,7 @@
@@ -199,3 +211,5 @@ diff --git a/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali b/smali/com/mediat
      .line 788
      return-void
 -- 
+2.43.0
+
