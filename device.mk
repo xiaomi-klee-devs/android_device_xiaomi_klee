@@ -32,6 +32,7 @@ TARGET_SCREEN_WIDTH := 1220
 # Characteristics
 PRODUCT_CHARACTERISTICS := nosdcard
 
+PRODUCT_VENDOR_PROPERTIES += \
 # Shipping API level
 
 # Soong namespaces
@@ -241,6 +242,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
 
 # MiuiCamera
+$(call inherit-product, device/xiaomi/klee-miuicamera/device.mk)
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.camera.aux.packagelist=com.android.camera
 
 # MM
 PRODUCT_PACKAGES += \
