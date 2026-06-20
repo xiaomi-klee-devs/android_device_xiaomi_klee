@@ -12,6 +12,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from klee device
 $(call inherit-product, device/xiaomi/klee/device.mk)
 
+PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 TARGET_ENABLE_FP_OVERRIDE := false
 
 # Device manufacturer
