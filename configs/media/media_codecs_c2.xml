@@ -27,6 +27,9 @@
             <Limit name="size" min="64x64" max="4096x2176" />
             <Quirk name="wants-NAL-fragments" />
             <Feature name="adaptive-playback"/>
+            <!-- Do not advertise width/height swapping until the vendor component explicitly
+                 confirms the effective feature value. An unqualified XML feature is parsed as 0
+                 by exact-format selection but treated as enabled by broad capability queries. -->
             <Feature name="dynamic-color-aspects"/>
             <Limit name="concurrent-instances" max="15" />
             <Limit name="performance-point-3840x2160" value="60" />
@@ -78,6 +81,7 @@
             <Alias name="OMX.MTK.VIDEO.DECODER.HEVC" />
             <Limit name="size" min="16x16" max="4096x2176" />
             <Feature name="adaptive-playback"/>
+            <Feature name="can-swap-width-height" value="1"/>
             <Feature name="dynamic-color-aspects"/>
             <Limit name="concurrent-instances" max="15" />
             <Limit name="bitrate" range="1-100000000"/>
@@ -102,6 +106,7 @@
             <Limit name="alignment" value="1x1" />
             <Limit name="size" min="16x16" max="4096x2176" />
             <Feature name="adaptive-playback"/>
+            <Feature name="can-swap-width-height" value="1"/>
             <Feature name="dynamic-color-aspects"/>
             <Limit name="concurrent-instances" max="15" />
             <Limit name="performance-point-3840x2160" value="60" />
@@ -121,6 +126,7 @@
             <Limit name="alignment" value="1x1" />
             <Feature name="adaptive-playback"/>
             <Feature name="low-latency"/>
+            <Feature name="can-swap-width-height" value="1"/>
             <Feature name="dynamic-color-aspects"/>
             <Limit name="concurrent-instances" max="15" />
             <Limit name="performance-point-3840x2160" value="60" />
@@ -129,6 +135,7 @@
             <Limit name="alignment" value="1x1" />
             <Limit name="size" min="16x16" max="4096x2176" />
             <Feature name="adaptive-playback"/>
+            <Feature name="can-swap-width-height" value="1"/>
             <Feature name="dynamic-color-aspects"/>
             <Limit name="concurrent-instances" max="15" />
             <Limit name="performance-point-3840x2160" value="60" />
@@ -148,6 +155,7 @@
             <Limit name="alignment" value="1x1" />
             <Feature name="adaptive-playback"/>
             <Feature name="low-latency"/>
+            <Feature name="can-swap-width-height" value="1"/>
             <Feature name="dynamic-color-aspects"/>
             <Limit name="concurrent-instances" max="15" />
             <Limit name="performance-point-3840x2160" value="60" />
@@ -156,17 +164,21 @@
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="bitrate" range="1-40000000" />
+            <Feature name="can-swap-width-height" value="1"/>
         </MediaCodec>
         <MediaCodec name="c2.android.hevc.decoder" type="video/hevc" update="true">
             <Limit name="alignment" value="2x2" />
+            <Feature name="can-swap-width-height" value="1"/>
         </MediaCodec>
         <MediaCodec name="c2.android.vp9.decoder" type="video/x-vnd.on2.vp9" update="true">
             <Limit name="alignment" value="1x1" />
             <Limit name="block-size" value="16x16" />
+            <Feature name="can-swap-width-height" value="1"/>
         </MediaCodec>
         <MediaCodec name="c2.android.av1.decoder" type="video/av01" update="true">
             <Limit name="alignment" value="1x1" />
             <Limit name="block-size" value="16x16" />
+            <Feature name="can-swap-width-height" value="1"/>
     </Decoders>
     <Encoders>
         <MediaCodec name="c2.mtk.avc.encoder" type="video/avc">

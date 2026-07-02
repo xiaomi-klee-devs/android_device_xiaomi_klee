@@ -1386,9 +1386,12 @@ vendor/etc/init/vendor.dolby.media.c2-default-service-dax.rc
 vendor/etc/media_codecs_dolby_audio.xml
 vendor/etc/vintf/manifest/dms-service.xml
 vendor/etc/vintf/manifest/vendor.dolby.media.c2-default-service-dax.xml
+vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin_prebuilt.so;DISABLE_DEPS;FIX_SONAME
 vendor/lib64/libcodec2_soft_ac4dec.so
+vendor/lib64/libcodec2_soft_common.so:vendor/lib64/libcodec2_soft_common_prebuilt.so;FIX_SONAME
 vendor/lib64/libcodec2_soft_ddpdec.so
 vendor/lib64/libcodec2_store_dolby.so
+vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk_prebuilt.so;FIX_SONAME
 vendor/lib64/libdapparamstorage.so
 vendor/lib64/libdeccfg.so
 vendor/lib64/libdlbdap.so
@@ -1612,6 +1615,17 @@ vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Test_SIM2.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Verizon_Wireless.xml
 vendor/etc/slp_conf
 
+# Display - Dolby Vision - from OS4.0.0.7.XPTEUXM (chagall)
+vendor/bin/hw/vendor.dolby.media.c2-service-vision|dca7b2e1daacf60935ee6ba8d19e82c3b6d9883c|3403c99843797da747b679f9d140047aec2f76e5
+vendor/etc/init/vendor.dolby.media.c2-service-vision.rc|435f0abce6efbb5ddcf920be040efa93708a5aaf
+vendor/etc/dolby_vision.cfg|4b6f4ec2558e510779e3be798a213d2f556b387f
+vendor/lib64/c2.dolby.client.so|ee065cfbe7f0e222602c2942cbaa588414b663a4|260d8f243f9da0ae3398097c9fce44c6f60827e6
+vendor/lib64/c2.dolby.hevc.dec.so|8ae7412fbc468b739b07635679eef76f0afeda95|8724bf3bb8c2287f248e29d3c6715a8b558b5191
+vendor/lib64/c2.dolby.hevc.sec.dec.so|9417e939056e3003fe0ed2f73ef9e36eac3a35fb|793064094158be954a4518d00deb3db4b8013d3c
+vendor/lib64/c2.dolby.store.so|7723a20fd0d42cef4c75bf5c61d18102063bf3fb
+vendor/lib64/libdolbydecoderprocessor.so|89ed9ffa8c2d5a3d109f3c0f09d8ec66c60bd281
+vendor/lib64/libdolbyeglcore.so|af2211398df1036e4129808b76b73cc4b1a38075
+vendor/lib64/libdolbyottcameracontrol.so|2820111895ff1481734321a219c0af0017e9a008
 
 # Graphics
 odm/lib64/libframemaster.so
@@ -1746,6 +1760,7 @@ vendor/etc/TL_settings.json
 vendor/etc/VideoLog_dynamic.ds
 vendor/etc/mtk_platform_codecs_config.xml
 vendor/lib64/libcodec2_fsr.so
+vendor/lib64/libcodec2_hal_common.so:vendor/lib64/libcodec2_hal_common_prebuilt.so;FIX_SONAME
 vendor/lib64/libcodec2_mtk_c2store.so
 vendor/lib64/libcodec2_mtk_vdec.so
 vendor/lib64/libcodec2_mtk_venc.so
