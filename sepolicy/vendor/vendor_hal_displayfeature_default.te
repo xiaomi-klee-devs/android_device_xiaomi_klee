@@ -28,3 +28,4 @@ allow vendor_hal_displayfeature_default vendor_display_data_file:dir create_dir_
 allow vendor_hal_displayfeature_default vendor_display_data_file:file create_file_perms;
 allow vendor_hal_displayfeature_default vendor_displayfeature_sysfs:file w_file_perms;
 
+set_prop(vendor_hal_displayfeature_default, vendor_displayfeature_prop)

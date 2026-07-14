@@ -2,3 +2,18 @@ allow mediacodec hal_aidl_dms_service:service_manager find;
 
 binder_call(mediacodec, hal_aidl_dms_default)
 binder_use(mediacodec)
+
+allow mediacodec vendor_hal_displayfeature_xiaomi_default:fd use;
+allow mediacodec vendor_displayfeature_sysfs:dir search;
+allow mediacodec vendor_displayfeature_sysfs:file r_file_perms;
+
+get_prop(mediacodec, graphics_config_writable_prop)
+
+get_prop(mediacodec, vendor_default_prop)
+
+allow mediacodec unlabeled:filesystem getattr;
+
+allow mediacodec fwk_sensor_service:service_manager find;
+binder_call(mediacodec, system_server)
+
+allow mediacodec mtk_hal_mali_platform_default_service:service_manager find;
