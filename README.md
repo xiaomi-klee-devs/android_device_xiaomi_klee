@@ -24,3 +24,7 @@ Camera  | 50MP wide camera, 8MP ultra wide-angle camera, 20MP front camera
 ## Device picture
 
 ![POCO X8 Pro](https://i.postimg.cc/XYzND55T/c64f433dc38af4c11d04da2b02d78884.webp "POCO X8 Pro in Mint Green, Pure White & Classic Black")
+
+## Patches required before using this tree
+
+These patches below is needed to make IMS and bluetooth audio works fine:
