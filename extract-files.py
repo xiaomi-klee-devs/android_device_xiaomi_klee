@@ -117,6 +117,14 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so')
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     (
+        'system/bin/spkcal',
+        'system_ext/bin/spkcal_88263s_m9',
+        'system_ext/bin/spkcal_p10',
+        'system_ext/bin/spkcal_si_o12u',
+        'system_ext/bin/spkcal_tfa98xx',
+    ): blob_fixup()
+        .add_needed('libaudiobase.so'),
+    (
         'vendor/bin/hw/mt6899/android.hardware.graphics.allocator-V2-service-mediatek.mt6899',
         'vendor/lib64/libaimemc.so',
         'vendor/lib64/libcodec2_fsr.so',
@@ -290,10 +298,13 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/camera/components/libmiaec.so',
     ): blob_fixup()
         .replace_needed('libprotobuf-cpp-full-21.12.so', 'libprotobuf-cpp-full-21.7.so'),
+    'system_ext/lib64/libsink-mtk.so': blob_fixup()
+        .add_needed('libaudioclient_shim.so'),
     'system_ext/lib64/libimsma.so': blob_fixup()
         .replace_needed('libsink.so', 'libsink-mtk.so'),
     'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
     'vendor/bin/mnld': blob_fixup()
+        .replace_needed('libmnl.so', 'libmnld.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
