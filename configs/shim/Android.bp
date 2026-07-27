@@ -1,0 +1,15 @@
+//
+// Copyright (C) 2025 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libkeymint_shim",
+    vendor: true,
+    srcs: ["libkeymint_shim.cpp"],
+    shared_libs: [
+        "liblog",
+        "libutils",
+    ]
+}

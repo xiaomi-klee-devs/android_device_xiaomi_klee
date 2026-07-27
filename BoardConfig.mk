@@ -44,6 +44,9 @@ TARGET_NO_BOOTLOADER := true
 # Display
 TARGET_SCREEN_DENSITY := 490
 
+# Filesystem
+TARGET_FS_CONFIG_GEN += hardware/nxp/keymint/pixel/KM300/res/config.fs
+
 # DTB/DTBO
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
