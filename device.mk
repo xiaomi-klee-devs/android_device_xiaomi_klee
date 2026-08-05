@@ -308,6 +308,8 @@ PRODUCT_PACKAGES += \
     SettingsResOverlayKlee \
     SettingsProviderOverlayKlee \
     SystemUIOverlayKlee \
+    TetheringConfigOverlay \
+    WifiResourcesOverlayKlee
 
 # Parts
 PRODUCT_PACKAGES += \
