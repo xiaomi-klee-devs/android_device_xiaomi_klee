@@ -1712,6 +1712,9 @@ vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
 vendor/bin/hw/android.hardware.identity-service.mitee@5.0
 vendor/etc/init/android.hardware.identity@5.0-service.mitee.rc
 vendor/etc/permissions/android.hardware.identity_credential.mitee.xml
+vendor/etc/permissions/com.mediatek.hardware.vow.xml
+vendor/etc/permissions/com.mediatek.hardware.vow.gva.tflite.xml
+vendor/etc/permissions/com.mediatek.hardware.vow_dsp.xml
 vendor/etc/vintf/manifest/android.hardware.identity@5.0-service.mitee.xml
 
 # IMS
