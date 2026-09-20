@@ -115,7 +115,10 @@ class TouchSamplingService : Service() {
             override fun onReceive(context: Context, intent: Intent) {
                 if (Intent.ACTION_USER_PRESENT == intent.action || Intent.ACTION_SCREEN_ON == intent.action) {
                     Log.d(TAG, "Screen turned on or device unlocked. Reapplying touch sampling rate.")
-                    applyTouchSamplingRateFromPreferences()
+                    // Drop the dedup state so the modes are actually written again,
+                    // touch modes may have been reset across suspend/resume.
+                    mLastAppliedState = -1
+                    checkAndApplyPerAppState()
                 }
             }
         }
