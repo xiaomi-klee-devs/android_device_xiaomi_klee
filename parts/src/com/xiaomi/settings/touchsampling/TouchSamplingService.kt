@@ -171,12 +171,9 @@ class TouchSamplingService : Service() {
             if (mLastAppliedState == state) return
 
             if (mTouchFeature != null) {
-                mTouchFeature!!.setTouchMode(0, TOUCH_GAME_MODE, state)
+                // A/B test: super report (202) only. Skip game mode (0), active (1),
+                // tolerance (3), up threshold (2) and edge filter (7).
                 mTouchFeature!!.setTouchMode(0, 202, state)
-                mTouchFeature!!.setTouchMode(0, 1, state)
-                mTouchFeature!!.setTouchMode(0, 3, if (state == 1) 34 else 0)
-                mTouchFeature!!.setTouchMode(0, 2, if (state == 1) 99 else 0)
-                mTouchFeature!!.setTouchMode(0, 7, if (state == 1) 0 else 1)
             }
             mLastAppliedState = state
         } catch (e: Exception) {
