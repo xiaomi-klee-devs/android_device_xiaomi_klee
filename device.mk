@@ -220,7 +220,7 @@ PRODUCT_PACKAGES += \
     libudfpshandler
 
 PRODUCT_PACKAGES += \
-    sensors.xiaomi.v2
+    sensors.mt6899
 
 PRODUCT_PACKAGES += \
     init.mt6899.fingerprint.rc
@@ -376,7 +376,8 @@ PRODUCT_COPY_FILES += \
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.xiaomi-multihal \
-    sensors.dynamic_sensor_hal
+    sensors.dynamic_sensor_hal \
+    sensors.xiaomi.v2
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
