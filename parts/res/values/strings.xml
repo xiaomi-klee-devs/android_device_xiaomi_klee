@@ -57,6 +57,9 @@
     <string name="charging_control_title">Charging Control</string>
     <string name="charging_limit_title">Stop at Percentage</string>
     <string name="charging_limit_summary">Current limit: %1$d%%</string>
+    <string name="charging_start_limit_title">Start at Percentage</string>
+    <string name="charging_start_limit_summary">Charging starts at: %1$d%%</string>
+    <string name="charging_threshold_error">Start percentage must be lower than stop percentage</string>
     <string name="charging_control_summary">Improve battery lifespan by limiting Charge Percentage</string>
 
     <!-- GameBar Overlay -->

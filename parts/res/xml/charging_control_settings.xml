@@ -19,6 +19,14 @@
             app:min="10"
             android:dependency="charging_control" />
 
+        <com.android.settingslib.widget.SliderPreference
+            android:key="charging_start_limit"
+            android:title="@string/charging_start_limit_title"
+            android:defaultValue="0"
+            android:max="100"
+            app:min="0"
+            android:dependency="charging_control" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

@@ -43,16 +43,43 @@ class ChargingLimitService : Service() {
         intent ?: return
         val storageContext = context.createDeviceProtectedStorageContext()
         val prefs = PreferenceManager.getDefaultSharedPreferences(storageContext)
+        val isEnabled = prefs.getBoolean(BatteryUtils.PREF_CHARGING_CTRL, false)
 
-        if (!prefs.getBoolean(BatteryUtils.PREF_CHARGING_CTRL, false)) {
+        if (!isEnabled) {
+            if (prefs.getBoolean(BatteryUtils.PREF_CHARGING_SUSPENDED, false)) {
+                prefs.edit().putBoolean(BatteryUtils.PREF_CHARGING_SUSPENDED, false).apply()
+            }
             BatteryUtils.setChargingSuspendAsync(false)
             return
         }
 
-        val limit = prefs.getInt(BatteryUtils.PREF_CHARGING_LIMIT, 80)
+        val stopAt = prefs.getInt(
+            BatteryUtils.PREF_CHARGING_LIMIT,
+            BatteryUtils.DEFAULT_CHARGING_LIMIT
+        )
+        val startAt = prefs.getInt(
+            BatteryUtils.PREF_CHARGING_START_LIMIT,
+            BatteryUtils.DEFAULT_CHARGING_START_LIMIT
+        )
         val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
-        if (level != -1) {
-            BatteryUtils.setChargingSuspendAsync(level >= limit)
+        if (level >= 0) {
+            val hasSuspendedState = prefs.contains(BatteryUtils.PREF_CHARGING_SUSPENDED)
+            val wasSuspended = if (hasSuspendedState) {
+                prefs.getBoolean(BatteryUtils.PREF_CHARGING_SUSPENDED, false)
+            } else {
+                BatteryUtils.isChargingSuspended()
+            }
+            val shouldSuspend = BatteryUtils.shouldSuspendCharging(
+                isEnabled,
+                level,
+                stopAt,
+                startAt,
+                wasSuspended
+            )
+            if (!hasSuspendedState || shouldSuspend != wasSuspended) {
+                prefs.edit().putBoolean(BatteryUtils.PREF_CHARGING_SUSPENDED, shouldSuspend).apply()
+            }
+            BatteryUtils.setChargingSuspendAsync(shouldSuspend)
         }
     }
 
