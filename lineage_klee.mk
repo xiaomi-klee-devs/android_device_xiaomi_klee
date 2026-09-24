@@ -17,14 +17,6 @@ $(call inherit-product, device/xiaomi/klee/device.mk)
 # Lineage build flags
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 
-# Axion build flags
-TARGET_INCLUDE_AXFX := false
-TARGET_INCLUDES_LOS_PREBUILTS := true
-AXION_CAMERA_REAR_INFO := 50,8
-AXION_CAMERA_FRONT_INFO := 20
-AXION_MAINTAINER := kylieeXD
-AXION_PROCESSOR := Mediatek_Dimensity_8500_Ultra
-
 # Device manufacturer
 PRODUCT_DEVICE := klee
 PRODUCT_NAME := lineage_klee

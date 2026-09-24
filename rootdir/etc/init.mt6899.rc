@@ -1247,32 +1247,3 @@ service logger /system/bin/logcat -b all -D -f /metadata/boot_log.txt
     group root system
     disabled
     oneshot
-
-# Axion kernel manager
-on post-fs-data
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
-    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
-    chown system system /sys/class/devfreq/13000000.mali/governor
-    chown system system /sys/class/devfreq/13000000.mali/min_freq
-    chown system system /sys/class/devfreq/13000000.mali/max_freq
-    chown system system /sys/class/devfreq/13000000.mali/set_freq
-    chmod 0660 /sys/class/devfreq/13000000.mali/governor
-    chmod 0660 /sys/class/devfreq/13000000.mali/min_freq
-    chmod 0660 /sys/class/devfreq/13000000.mali/max_freq
-    chmod 0660 /sys/class/devfreq/13000000.mali/set_freq

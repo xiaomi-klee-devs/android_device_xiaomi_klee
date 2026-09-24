@@ -157,10 +157,6 @@ PERF_DEFAULT_GOV := schedutil
 GPU_FREQS_PATH := /sys/class/devfreq/13000000.mali/available_frequencies
 GPU_MIN_FREQ_PATH := /sys/class/devfreq/13000000.mali/min_freq
 
-# Axion Kernel Manager
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/kernel/ax_kernel_manager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ax_kernel_manager.xml
-
 # Bluetooth
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.mediatek
