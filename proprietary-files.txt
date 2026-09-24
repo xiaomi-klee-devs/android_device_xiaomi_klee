@@ -1370,7 +1370,6 @@ odm/lib64/libsre.so
 odm/lib64/libtruetone.so
 odm/lib64/libvideomode.so
 odm/lib64/vendor.xiaomi.hardware.framecapturemanager-V1-ndk.so
-product/etc/displayconfig/display_id_4627039422300187648.xml:vendor/etc/displayconfig/display_id_4627039422300187648.xml
 vendor/bin/displayfeature
 vendor/bin/hw/vendor.xiaomi.hardware.displayfeature_aidl-service
 vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc
