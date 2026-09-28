@@ -102,6 +102,8 @@ PRODUCT_PACKAGES += \
     audio.bluetooth.default \
     audio_policy.stub \
     audio.r_submix.default \
+    audio.usbv2.default \
+    android.hardware.audio.parameter_parser.mtk_service
 
 PRODUCT_PACKAGES += \
     libaecsw \

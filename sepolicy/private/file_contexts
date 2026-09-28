@@ -1,0 +1,2 @@
+# Audio parameter parser (MediaTek-aware, built from device tree)
+/(system_ext|system/system_ext)/bin/hw/android\.hardware\.audio\.parameter_parser\.mtk_service    u:object_r:audio_vendor_parameter_parser_exec:s0
