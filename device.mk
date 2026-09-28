@@ -403,6 +403,15 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/thermal/thermal-normal.conf:$(TARGET_COPY_OUT_ODM)/etc/thermal-normal.conf \
     $(DEVICE_PATH)/configs/thermal/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
+# Touch
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,vendor/xiaomi/klee/proprietary/odm/firmware,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware) \
+    vendor/xiaomi/klee/proprietary/odm/bin/touch_report:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/touch_report \
+    vendor/xiaomi/klee/proprietary/odm/lib64/libtouchreport.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtouchreport.so \
+    vendor/xiaomi/klee/proprietary/odm/lib64/libtouchreport_alg.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtouchreport_alg.so \
+    vendor/xiaomi/klee/proprietary/odm/lib64/libtouchreport_hal.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtouchreport_hal.so \
+    vendor/xiaomi/klee/proprietary/odm/lib64/libtouchreport_sensor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtouchreport_sensor.so
+
 # USB
 $(call soong_config_set_bool,mediatek_gadget,use_custom_usb_gadget_rc,true)
 

@@ -2241,6 +2241,7 @@ vendor/etc/vintf/manifest/android.hardware.tetheroffload-V1-service.xml
 # Touchfeature
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
 odm/bin/toucheventcheck
+odm/bin/touch_report|ff69463e225490f6f9aea27bce1ae565ba1a9f32
 odm/etc/init.panel_info.sh
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
