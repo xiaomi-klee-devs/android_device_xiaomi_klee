@@ -28,3 +28,6 @@ Camera  | 50MP wide camera, 8MP ultra wide-angle camera, 20MP front camera
 ## Patches required before using this tree
 
 These patches below is needed to make IMS and bluetooth audio works fine:
+- [Ims Patch 1](https://github.com/ShinkaiProject/shinkai_build_soong/commit/181e59e3806296d6ee09f1f558ac8427213c5a33)
+- [Bluetooth Patch 1](https://github.com/ShinkaiProject/shinkai_packages_modules_Bluetooth/commit/e3f81c67fcba53405e1fdd37cc7406bb02282f2e)
+- [Bluetooth Patch 2](https://github.com/ShinkaiProject/shinkai_packages_modules_Bluetooth/commit/eb96fa11c0b2595f07f83b09721a9326b6fa21bb)
