@@ -150,6 +150,10 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
 
+# Lunaris Performance Mode
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
+
 # Axion Performance Mode
 PERF_GOV_SUPPORTED := true
 PERF_DEFAULT_GOV := schedutil

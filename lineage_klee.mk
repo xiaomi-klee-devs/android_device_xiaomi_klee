@@ -25,6 +25,17 @@ AXION_CAMERA_FRONT_INFO := 20
 AXION_MAINTAINER := kylieeXD
 AXION_PROCESSOR := Mediatek_Dimensity_8500_Ultra
 
+# Lunaris build flags
+TARGET_CUSTOM_UDFPS := true
+WITH_GMS := true
+WITH_PIXEL_LAUNCHER := false
+TARGET_USE_MAPS := false
+TARGET_USE_FILES := false
+TARGET_USE_GPHOTOS := false
+TARGET_USE_WALLPAPERS := false
+USE_REALITY_ENGINE := false
+SURFACE_FLINGER_BOOST := true
+
 # Device manufacturer
 PRODUCT_DEVICE := klee
 PRODUCT_NAME := lineage_klee
