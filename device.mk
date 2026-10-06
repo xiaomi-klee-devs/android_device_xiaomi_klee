@@ -412,7 +412,7 @@ PRODUCT_COPY_FILES += \
 
 # Sku properties
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/sku/,$(TARGET_COPY_OUT_ODM)/etc)
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/props/sku/,$(TARGET_COPY_OUT_ODM)/etc)
 
 # Thermal
 PRODUCT_PACKAGES += \
@@ -451,7 +451,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service.klee
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
+    $(DEVICE_PATH)/configs/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 
 # VNDK
 PRODUCT_PACKAGES += \
