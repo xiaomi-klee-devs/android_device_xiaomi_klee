@@ -23,7 +23,7 @@ PRODUCT_PACKAGES += \
     init.mt6899.rc \
     init.mt6899.usb.rc \
     init.project.rc \
-    init.recovery.usb.rc \
+    init.recovery.mt6899.rc \
     init.sensor_2_0.rc \
     ueventd.mtk.rc
 
@@ -426,10 +426,8 @@ PRODUCT_COPY_FILES += \
 
 # Touch
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/touch/load-touch-module.sh:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/load-touch-module.sh \
     $(call find-copy-subdir-files,*,vendor/xiaomi/klee/proprietary/odm/firmware,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware) \
     vendor/xiaomi/klee/proprietary/odm/bin/touch_report:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/touch_report \
-    vendor/xiaomi/klee/proprietary/odm/etc/init/touch_report.rc:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/init/touch_report.rc \
     vendor/xiaomi/klee/proprietary/odm/lib64/libtouchreport.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtouchreport.so \
     vendor/xiaomi/klee/proprietary/odm/lib64/libtouchreport_alg.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtouchreport_alg.so \
     vendor/xiaomi/klee/proprietary/odm/lib64/libtouchreport_hal.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtouchreport_hal.so \
