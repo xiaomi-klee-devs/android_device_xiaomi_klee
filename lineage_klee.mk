@@ -51,8 +51,8 @@ PRODUCT_MANUFACTURER_FOR_ATTESTATION := $(PRODUCT_MANUFACTURER)
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="missi-user 16 BP2A.250605.031.A3 16OS3.1.260812.200011854.MTPEGL.S release-keys" \
-    BuildFingerprint=POCO/klee_global/klee:16/BP2A.250605.031.A3/OS3.0.307.0.WPJMIXM:user/release-keys \
+        BuildDesc="komodo_beta-user CANARY ZP11.260821.010 16290768 release-keys" \
+        BuildFingerprint=google/komodo_beta/komodo:CANARY/ZP11.260821.010/16290768:user/release-keys \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME) \
     SystemDevice=$(PRODUCT_SYSTEM_DEVICE) \
