@@ -335,6 +335,8 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .add_needed('vendor.mediatek.hardware.bluetooth.audio.xiaomi-ndk.so')
         .replace_needed('vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so', 'vendor.mediatek.hardware.bluetooth.audio-V3-ndk.so'),
+    'vendor/etc/init/tee-supplicant.rc': blob_fixup()
+        .regex_replace('chown system system /dev/ufs-bsg0', 'chown root system /dev/ufs-bsg0'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
