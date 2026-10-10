@@ -4,6 +4,8 @@
 //
 
 prebuilt_etc {
+    name: "init.recovery.mt6899.rc",
+    src: "etc/init.recovery.mt6899.rc",
     recovery: true,
     sub_dir: "init"
 }

@@ -22,6 +22,7 @@ PRODUCT_PACKAGES += \
     init.modem.rc \
     init.mt6899.rc \
     init.project.rc \
+    init.recovery.mt6899.rc \
     init.sensor_2_0.rc \
     ueventd.mtk.rc
 
