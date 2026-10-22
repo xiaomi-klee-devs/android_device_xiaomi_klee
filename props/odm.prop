@@ -46,3 +46,8 @@ persist.vendor.sensor.powbrightness=15
 # SKU
 ro.product.property_source_order=odm,product,vendor,system_ext,system
 import /odm/etc/klee_${ro.boot.ptcountrycode}_build.prop
+import /odm/etc/${ro.boot.product.hardware.sku}_${ro.boot.hwversion}.prop
+
+# Security
+odm.xiaomi.security.hwc_not_cn=true
+odm.xiaomi.security.tee.rkp_only=true
