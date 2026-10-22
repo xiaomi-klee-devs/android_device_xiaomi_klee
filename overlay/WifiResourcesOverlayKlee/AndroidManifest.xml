@@ -5,6 +5,7 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     <overlay android:targetPackage="com.android.wifi.resources"
+        android:targetName="WifiCustomization"
         android:isStatic="true"
         android:priority="700"/>
 </manifest>
