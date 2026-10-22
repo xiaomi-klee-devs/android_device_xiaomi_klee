@@ -7,6 +7,7 @@ ro.camera.sound.forced=0
 
 # Bluetooth
 persist.bluetooth.a2dp_offload.coex_buf_count=3
+persist.bluetooth.a2dp_offload.disabled=true
 
 # Radio
 ro.fota.oem=Xiaomi

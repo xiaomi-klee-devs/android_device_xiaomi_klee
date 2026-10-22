@@ -57,6 +57,7 @@ avf.remote_attestation.enabled=0
 
 # Bluetooth
 persist.bluetooth.a2dp_offload.mtk_coex=true
+persist.bluetooth.leaudio_offload.disabled=true
 persist.vendor.bluetooth.leaudio_mode=ums-cg
 ro.bluetooth.a2dp_offload.supported=true
 ro.bluetooth.leaudio_offload.supported=true

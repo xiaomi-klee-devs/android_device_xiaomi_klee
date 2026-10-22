@@ -328,6 +328,13 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('patches/ImsService'),
     'vendor/bin/mnld': blob_fixup()
         .replace_needed('libmnl.so', 'libmnld.so'),
+    (
+        'vendor/lib64/libbluetooth_audio_session_aidl_mtk.so',
+        'vendor/lib64/android.hardware.bluetooth.audio-impl-mediatek.so',
+        'vendor/lib64/hw/audio.primary.mediatek.so',
+    ): blob_fixup()
+        .add_needed('vendor.mediatek.hardware.bluetooth.audio.xiaomi-ndk.so')
+        .replace_needed('vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so', 'vendor.mediatek.hardware.bluetooth.audio-V3-ndk.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

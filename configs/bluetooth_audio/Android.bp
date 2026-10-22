@@ -1,0 +1,21 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+aidl_interface {
+    name: "vendor.mediatek.hardware.bluetooth.audio.xiaomi",
+    vendor_available: true,
+    srcs: ["vendor/mediatek/hardware/bluetooth/audio/*.aidl"],
+    unstable: true,
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            enabled: false,
+        },
+        ndk: {
+            enabled: true,
+        },
+    },
+}
