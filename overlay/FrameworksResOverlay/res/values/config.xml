@@ -757,4 +757,7 @@
     <string-array name="config_oemFastChargerStatusPaths" translatable="false">
         <item>/sys/class/power_supply/bms/fastcharge_mode;1</item>
     </string-array>
+
+    <!-- Pocket Lock -->
+    <bool name="config_pocketModeSupported">false</bool>
 </resources>
