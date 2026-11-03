@@ -86,6 +86,14 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)-kernel/vendor_r
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)-kernel/modules.load.vendor_ramdisk))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)-kernel/modules.load.recovery))
 
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
+    $(DEVICE_PATH)-kernel/vendor_dlkm/xiaomi_touch_klee.ko \
+    $(DEVICE_PATH)-kernel/vendor_dlkm/nt38771_touch_klee.ko
+
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
+    xiaomi_touch_klee.ko \
+    nt38771_touch_klee.ko
+
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 
 # Partitions
