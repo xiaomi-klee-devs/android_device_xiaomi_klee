@@ -44,6 +44,9 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 36
 
+# Disable OTA VINTF kernel requirement enforcement
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
