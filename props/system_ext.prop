@@ -21,6 +21,7 @@ vendor.rild.libpath=mtk-ril.so
 
 # Versioning
 ro.mi.os.version.code=3
+ro.mi.os.version.incremental=OS3.0.309.0.WPJMIXM
 
 # Wifi
 wifi.direct.interface=p2p0
