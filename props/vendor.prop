@@ -389,6 +389,8 @@ telephony.active_modems.max_count=2
 
 # Sensor
 ro.vendor.mtk.sensor.support=yes
+ro.vendor.sensors.xiaomi.double_tap=true
+ro.vendor.sensors.xiaomi.single_tap=true
 ro.vendor.sensors.xiaomi.udfps=true
 
 # Surface Flinger

@@ -340,3 +340,13 @@ on boot
     chmod 0664 /sys/class/leds/aw21024_led/repeat
     chown system system /sys/class/leds/aw21024_led/gradient
     chmod 0664 /sys/class/leds/aw21024_led/gradient
+
+    # Xiaomi touch
+    chown system system /sys/class/touch/touch_dev/gesture_double_tap_enabled
+    chmod 0660 /sys/class/touch/touch_dev/gesture_double_tap_enabled
+    chown system system /sys/class/touch/touch_dev/gesture_double_tap_state
+    chmod 0664 /sys/class/touch/touch_dev/gesture_double_tap_state
+    chown system system /sys/class/touch/touch_dev/gesture_single_tap_enabled
+    chmod 0660 /sys/class/touch/touch_dev/gesture_single_tap_enabled
+    chown system system /sys/class/touch/touch_dev/gesture_single_tap_state
+    chmod 0664 /sys/class/touch/touch_dev/gesture_single_tap_state
