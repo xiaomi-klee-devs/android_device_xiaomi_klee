@@ -61,6 +61,7 @@ on charger
     chown system system /mnt/vendor/nvcfg
     chmod 0771 /mnt/vendor/nvcfg
     restorecon_recursive /mnt/vendor/nvcfg
+
     # Permissions for System Server and daemons.
     chown system system /sys/power/state
     chown system system /sys/power/wakeup_count
@@ -75,6 +76,9 @@ on charger
     start fuelgauged
     start fuelgauged_nvram
 
+    # Configure default brightness and switch to drm backlight trigger.
+    write /sys/class/leds/lcd-backlight/brightness 1000
+    write /sys/class/leds/lcd-backlight/trigger "backlight-drm"
 
 on early-fs
     write /proc/bootprof "INIT:early-fs"
@@ -1187,6 +1191,25 @@ on property:persist.vendor.mediatek.charger.log.enable=1
     write /sys/devices/platform/charger/charger_log_level 3
     write /sys/module/pd_dbg_info/parameters/dbg_log_en 1
     write /sys/module/mt6375_charger/parameters/dbg_log_en 1
+
+# Off-mode charging
+on property:sys.shutdown.requested=0
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
+
+on property:sys.shutdown.requested=0userrequested
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
+
+on property:sys.shutdown.requested=0battery
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
+
+on property:sys.shutdown.requested=0thermal
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
+
+on property:sys.shutdown.requested=0thermal,battery
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
+
+on property:sys.shutdown.requested=0service
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
 
 on property:ro.boot.crash_reason=*
   setprop vendor.minidump.crash_reason ${ro.boot.crash_reason}
