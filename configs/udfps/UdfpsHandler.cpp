@@ -11,8 +11,11 @@
 #include <android-base/unique_fd.h>
 
 #include <poll.h>
+#include <atomic>
+#include <chrono>
 #include <sys/ioctl.h>
 #include <fstream>
+#include <mutex>
 #include <thread>
 
 #include "UdfpsHandler.h"
@@ -201,13 +204,24 @@ class XiaomiKleeUdfpsHandler : public UdfpsHandler {
         }
     }
 
+    void onAuthenticationSucceeded() {
+        mAuthSuccess = true;
+        onFingerUp();
+        std::thread([this]() {
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
+            mAuthSuccess = false;
+        }).detach();
+    }
 
     void onAuthenticationFailed() { onFingerUp(); }
+
+    void cancel() { onFingerUp(); }
 
   private:
     fingerprint_device_t* mDevice;
     android::base::unique_fd disp_fd_;
     android::base::unique_fd touch_fd_;
+    std::atomic<bool> mAuthSuccess{false};
 
     void setFodStatus(int value) {
         ioctl(touch_fd_.get(), TOUCH_IOC_SELECT_TOUCH_ID, MI_DISP_PRIMARY);
@@ -219,13 +233,35 @@ class XiaomiKleeUdfpsHandler : public UdfpsHandler {
         set(FOD_STATUS_PATH, value);
     }
     void setFingerDown(bool pressed) {
+        std::lock_guard<std::mutex> lock(mLock);
+        uint32_t seq = ++mPressSeq;
+        mPressed = pressed;
+
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, pressed ? PARAM_FOD_PRESSED : PARAM_FOD_RELEASED);
         disp_local_hbm_req req;
         req.base.flag = 0;
         req.base.disp_id = MI_DISP_PRIMARY;
         req.local_hbm_value = pressed ? LHBM_TARGET_BRIGHTNESS_WHITE_1000NIT : LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP;
         ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &req);
+
+        if (pressed) {
+            std::thread([this, seq]() {
+                std::this_thread::sleep_for(std::chrono::milliseconds(2500));
+                bool stuck;
+                {
+                    std::lock_guard<std::mutex> l(mLock);
+                    stuck = mPressed && mPressSeq == seq;
+                }
+                if (stuck) {
+                    LOG(WARNING) << "LHBM watchdog: no finger up, forcing off";
+                    setFingerDown(false);
+                }
+            }).detach();
+        }
     }
+    std::mutex mLock;
+    uint32_t mPressSeq = 0;
+    bool mPressed = false;
 };
 
 static UdfpsHandler* create() {
