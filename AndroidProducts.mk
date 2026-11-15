@@ -5,3 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/shinkai_klee.mk

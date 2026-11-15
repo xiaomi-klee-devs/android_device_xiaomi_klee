@@ -8,17 +8,23 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+# Inherit some common Pixel stuff.
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 # Inherit from klee device
 $(call inherit-product, device/xiaomi/klee/device.mk)
 
+# Pixel build flags
+SHINKAI_MAINTAINER := kylieeXD
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 TARGET_ENABLE_FP_OVERRIDE := false
 
 # Device manufacturer
 PRODUCT_DEVICE := klee
+PRODUCT_NAME := shinkai_klee
 PRODUCT_BRAND := POCO
 PRODUCT_MODEL := 2511FPC34G
+PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_BRAND_FOR_ATTESTATION := $(PRODUCT_BRAND)
 PRODUCT_DEVICE_FOR_ATTESTATION := $(PRODUCT_DEVICE)

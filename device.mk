@@ -15,6 +15,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_ven
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
+# Sign keys
+-include vendor/private/keys/keys.mk
+
 # Rootdir
 PRODUCT_PACKAGES += \
     init.connectivity.rc \
@@ -138,6 +141,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     MtkInCallService \
+    HalcyonDolby
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_effects_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects_config.xml \
@@ -288,6 +292,7 @@ PRODUCT_PACKAGES += \
     libkeymint_remote_prov_support.vendor
 
 PRODUCT_COPY_FILES += \
+    hardware/nxp/keymint/pixel/KM300/res/hal_uuid_map_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/hal_uuid_map_klee.xml
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml \
