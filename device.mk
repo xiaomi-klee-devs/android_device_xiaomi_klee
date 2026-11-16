@@ -24,6 +24,7 @@ PRODUCT_PACKAGES += \
     init.mi_thermald.rc \
     init.modem.rc \
     init.mt6899.rc \
+    init.mt6899.usb.rc \
     init.project.rc \
     init.recovery.mt6899.rc \
     init.sensor_2_0.rc \

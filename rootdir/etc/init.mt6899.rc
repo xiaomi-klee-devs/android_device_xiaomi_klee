@@ -1,6 +1,7 @@
 # MTK platform .rc configure
 
 import /vendor/etc/init/hw/init.connectivity.rc
+import /vendor/etc/init/hw/init.mt6899.usb.rc
 import /vendor/etc/init/hw/init.mt6899.fingerprint.rc
 import /vendor/etc/init/hw/init.mt6899.power.rc
 import /vendor/etc/init/hw/init.project.rc
