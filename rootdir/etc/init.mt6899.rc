@@ -81,6 +81,10 @@ on charger
     write /sys/class/leds/lcd-backlight/brightness 1000
     write /sys/class/leds/lcd-backlight/trigger "backlight-drm"
 
+    # Configure default brightness and switch to drm backlight trigger.
+    write /sys/class/leds/lcd-backlight/brightness 1000
+    write /sys/class/leds/lcd-backlight/trigger "backlight-drm"
+
 on early-fs
     write /proc/bootprof "INIT:early-fs"
 on fs
