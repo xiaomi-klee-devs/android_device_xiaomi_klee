@@ -9,7 +9,7 @@ dpm.img;AB
 gpueb.img;AB
 gz.img;AB
 logo.img;AB|3be6266df215b2caa139f5ab20be2a2ed5ed816d
-lk.img;AB|69922d45e87b5b32aa3b3c226cede0f56eddeced
+lk.img;AB|ae951628080e601dca7eeb43fa253ace9a929677
 mcf_ota.img;AB
 mcupm.img;AB
 modem.img;AB
