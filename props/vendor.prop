@@ -48,6 +48,7 @@ vendor.usbsph.ul.pcm.dump=0
 vendor.usbsph.srcaws.pcm.dump=0
 vendor.streamout.pcm.dump=0
 vendor.streamin.pcm.dump=0
+ro.vendor.soundtrigger.dfs.support=1
 
 # APK Verity
 ro.apk_verity.mode=2
