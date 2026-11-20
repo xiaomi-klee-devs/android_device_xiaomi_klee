@@ -5,6 +5,7 @@
 #
 
 DEVICE_PATH := device/xiaomi/klee
+KERNEL_PATH := device/xiaomi/klee-kernel
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 IGNORE_PREFER32_ON_DEVICE := true
@@ -51,8 +52,8 @@ TARGET_FS_CONFIG_GEN += hardware/nxp/keymint/pixel/KM300/res/config.fs
 # DTB/DTBO
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
-BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)-kernel/dtb
-BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)-kernel/dtbo.img
+BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/images
+BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/images/dtbo.img
 
 # Graphics
 TARGET_USES_VULKAN := true
@@ -70,26 +71,46 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
 
-TARGET_NO_KERNEL_OVERRIDE := true
-TARGET_PREBUILT_KERNEL_HEADERS := $(DEVICE_PATH)-kernel/kernel-uapi-headers.tar.gz
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)-kernel/Image.lz4
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.system))
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.vendor))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.vendor_ramdisk))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.recovery))
 
-PRODUCT_COPY_FILES += \
-    $(TARGET_PREBUILT_KERNEL):kernel
+TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/images/$(BOARD_KERNEL_IMAGE_NAME)
+TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PATH)/headers/kernel-uapi-headers.tar.gz
+BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/images
 
-BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)-kernel/system_dlkm/*.ko)
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)-kernel/modules.load.system))
+BOARD_KERNEL_MODULE_DIR := $(KERNEL_PATH)/modules
+BOARD_SYSTEM_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(BOARD_SYSTEM_KERNEL_MODULES_LOAD))
+BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
+ALL_VENDOR_RAMDISK_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(ALL_VENDOR_RAMDISK_MODULES))
 
-BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)-kernel/vendor_dlkm/*.ko)
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)-kernel/modules.load.vendor))
-
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)-kernel/vendor_ramdisk/*.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)-kernel/modules.load.vendor_ramdisk))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)-kernel/modules.load.recovery))
+BOARD_VENDOR_KERNEL_MODULES += \
+    $(addprefix $(BOARD_KERNEL_MODULE_DIR)/, \
+        gps_pwr.ko \
+        gps_scp.ko \
+        iommu_engine.ko \
+        met.ko \
+        met_backlight_api.ko \
+        met_emi_api.ko \
+        met_gpu_adv_api.ko \
+        met_gpu_api.ko \
+        met_gpueb_api.ko \
+        met_ipi_api.ko \
+        met_mcupm_api.ko \
+        met_scmi_api.ko \
+        met_sspm_api.ko \
+        met_vcore_api.ko \
+        mi_gps_pwr.ko \
+        pmsr_v3.ko \
+        scheduler_ext.ko \
+        tui-common.ko)
 
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
-    $(DEVICE_PATH)-kernel/vendor_dlkm/xiaomi_touch_klee.ko \
-    $(DEVICE_PATH)-kernel/vendor_dlkm/nt38771_touch_klee.ko
+    $(addprefix $(BOARD_KERNEL_MODULE_DIR)/, \
+        xiaomi_touch_klee.ko \
+        nt38771_touch_klee.ko)
 
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
     xiaomi_touch_klee.ko \
