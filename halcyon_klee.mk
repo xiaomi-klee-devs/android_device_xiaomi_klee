@@ -8,20 +8,18 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit some common Pixel stuff.
-$(call inherit-product, vendor/custom/config/common_full_phone.mk)
+# Inherit some common Halcyon stuff.
+$(call inherit-product, vendor/halcyon/config/common.mk)
 
 # Inherit from klee device
 $(call inherit-product, device/xiaomi/klee/device.mk)
 
-# Pixel build flags
-SHINKAI_MAINTAINER := kylieeXD
+# Halcyon build flags
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
-TARGET_ENABLE_FP_OVERRIDE := false
 
 # Device manufacturer
 PRODUCT_DEVICE := klee
-PRODUCT_NAME := shinkai_klee
+PRODUCT_NAME := halcyon_klee
 PRODUCT_SYSTEM_NAME := klee_global
 PRODUCT_VENDOR_NAME := klee_global
 PRODUCT_ODM_NAME := klee_global

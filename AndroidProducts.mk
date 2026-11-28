@@ -5,4 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/shinkai_klee.mk
+    $(LOCAL_DIR)/halcyon_klee.mk
