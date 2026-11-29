@@ -8,3 +8,7 @@ vendor_restricted_prop(vendor_display_type_prop)
 vendor_restricted_prop(vendor_us_proximity_prop)
 vendor_restricted_prop(vendor_idmanager_prop)
 vendor_internal_prop(vendor_audio_region_prop)
+
+# Expose SoC model props to apps (MT6899Z_A/TZA = Dimensity 8500 Ultra)
+get_prop(untrusted_app_all, vendor_mtk_soc_prop)
+get_prop(shell, vendor_mtk_soc_prop)
