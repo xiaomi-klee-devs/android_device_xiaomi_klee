@@ -1,0 +1,2 @@
+allow kernel rootfs:system firmware_load;
+allow kernel vendor_file:system firmware_load;
