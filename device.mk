@@ -107,6 +107,7 @@ AB_OTA_POSTINSTALL_CONFIG += \
 # ADB
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.adb.secure=0 \
+    ro.adb.secure.recovery=0 \
     persist.sys.usb.config=adb
 
 # Audio
