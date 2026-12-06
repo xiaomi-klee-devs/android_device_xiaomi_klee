@@ -24,6 +24,9 @@ hal_client_domain(system_app, hal_touchfeature_xiaomi)
 binder_call(system_app, hal_touchfeature_xiaomi)
 allow system_app hal_touchfeature_xiaomi_service:service_manager find;
 
+# Display
+rw_dir_file(system_app, vendor_displayfeature_sysfs)
+
 # Thermal
 rw_dir_file(system_app, sysfs_therm)
 

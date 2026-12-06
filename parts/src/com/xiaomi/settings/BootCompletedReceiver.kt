@@ -17,6 +17,7 @@ import android.view.Display.HdrCapabilities
 import androidx.preference.PreferenceManager
 import com.xiaomi.settings.battery.ChargingLimitService
 import com.xiaomi.settings.display.ColorService
+import com.xiaomi.settings.display.HbmUtils
 import com.xiaomi.settings.light.LightService
 import com.xiaomi.settings.touchsampling.TouchSamplingService
 import com.xiaomi.settings.touchsampling.TouchSamplingSettingsFragment
@@ -40,6 +41,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
     private fun onLockedBootCompleted(context: Context) {
         startService(context, ColorService::class.java, "ColorService")
+        HbmUtils.updateAutoHbmService(context)
 
         val touchSamplingEnabled = runCatching {
             val sharedHtsr = context.getSharedPreferences(
