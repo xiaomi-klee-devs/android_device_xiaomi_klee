@@ -5,7 +5,6 @@
 #
 
 DEVICE_PATH := device/xiaomi/klee
-KERNEL_PATH := device/xiaomi/klee-kernel
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 IGNORE_PREFER32_ON_DEVICE := true
@@ -51,9 +50,12 @@ TARGET_FS_CONFIG_GEN += hardware/nxp/keymint/pixel/KM300/res/config.fs
 
 # DTB/DTBO
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_CUSTOM_DTBIMG_MK := $(DEVICE_PATH)/kernels/dtb.mk
+TARGET_KERNEL_DTB := mediatek/xiaomi_mt6899_common.dtb
+TARGET_DTB_LIST_WILDCARD := mediatek/xiaomi_mt6899_common
 
-BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/images
-BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/images/dtbo.img
+TARGET_NEEDS_DTBOIMAGE := true
+BOARD_CUSTOM_DTBOIMG_MK := $(DEVICE_PATH)/kernels/dtbo.mk
 
 # Graphics
 TARGET_USES_VULKAN := true
@@ -71,52 +73,83 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
 
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.system))
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.vendor))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.vendor_ramdisk))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.recovery))
+TARGET_KERNEL_SOURCE := kernel/xiaomi/klee
+TARGET_KERNEL_KCONFIG_EXT_PREFIX := kernel/xiaomi/klee-modules
 
-TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/images/$(BOARD_KERNEL_IMAGE_NAME)
-TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PATH)/headers/kernel-uapi-headers.tar.gz
-BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/images
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig
 
-BOARD_KERNEL_MODULE_DIR := $(KERNEL_PATH)/modules
-BOARD_SYSTEM_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(BOARD_SYSTEM_KERNEL_MODULES_LOAD))
-BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
-ALL_VENDOR_RAMDISK_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(ALL_VENDOR_RAMDISK_MODULES))
+TARGET_KERNEL_CONFIG_EXT := \
+    kernel/xiaomi/klee-modules/kernel/configs/mgk_64_k66.config \
+    kernel/xiaomi/klee-modules/kernel/configs/klee.config \
+    kernel/xiaomi/klee-modules/kernel/configs/sign.config
 
-BOARD_VENDOR_KERNEL_MODULES += \
-    $(addprefix $(BOARD_KERNEL_MODULE_DIR)/, \
-        gps_pwr.ko \
-        gps_scp.ko \
-        iommu_engine.ko \
-        met.ko \
-        met_backlight_api.ko \
-        met_emi_api.ko \
-        met_gpu_adv_api.ko \
-        met_gpu_api.ko \
-        met_gpueb_api.ko \
-        met_ipi_api.ko \
-        met_mcupm_api.ko \
-        met_scmi_api.ko \
-        met_sspm_api.ko \
-        met_vcore_api.ko \
-        mi_gps_pwr.ko \
-        pmsr_v3.ko \
-        scheduler_ext.ko \
-        tui-common.ko)
+TARGET_KERNEL_ADDITIONAL_FLAGS := \
+    TOP=$(abspath .) \
+    KERNEL_SRC=$(abspath $(TARGET_KERNEL_SOURCE)) \
+    DEVICE_MODULES_REL_DIR=../klee-modules \
+    DEVICE_MODULES_PATH=$(abspath kernel/xiaomi/klee-modules) \
+    DEVCIE_MODULES_INCLUDE=-I$(abspath kernel/xiaomi/klee-modules)/include \
+    TARGET_BUILD_VARIANT=user \
+    PAHOLE_FLAGS=--btf_gen_floats \
+    KCFLAGS="-Wno-error=enum-compare -Wno-error=attribute-warning"
 
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
-    $(addprefix $(BOARD_KERNEL_MODULE_DIR)/, \
-        xiaomi_touch_klee.ko \
-        nt38771_touch_klee.ko)
+# External kernel modules (ordered by Module.symvers dependencies)
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi
+TARGET_KERNEL_EXT_MODULES := \
+    klee-modules:kbuild \
+    klee-mediatek-modules/connectivity/conninfra \
+    klee-mediatek-modules/connectivity/connfem \
+    klee-mediatek-modules/connectivity/gps/data_link/plat/v051 \
+    klee-mediatek-modules/connectivity/gps/gps_pwr \
+    klee-mediatek-modules/connectivity/gps/gps_scp \
+    klee-mediatek-modules/connectivity/gps/mi_gps_pwr \
+    klee-mediatek-modules/connectivity/fmradio \
+    klee-mediatek-modules/connectivity/wlan/adaptor/build/connac2x \
+    klee-mediatek-modules/connectivity/wlan/adaptor/wlan_page_pool \
+    klee-mediatek-modules/connectivity/wlan/core/gen4m/build/connac2x/6899 \
+    klee-mediatek-modules/connectivity/bt/mt66xx \
+    klee-mediatek-modules/gpu \
+    klee-mediatek-modules/hbt_driver_cus \
+    klee-mediatek-modules/sched_cus \
+    klee-mediatek-modules/fpsgo_cus \
+    klee-mediatek-modules/game_cus \
+    klee-mediatek-modules/task_turbo_cus \
+    klee-mediatek-modules/met_drv_v3 \
+    klee-mediatek-modules/met_drv_v3/met_api \
+    klee-mediatek-modules/mtkcam
+
+# Kernel modules
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.system))
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.vendor))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.vendor_ramdisk))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.recovery))
 
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
     xiaomi_touch_klee.ko \
     nt38771_touch_klee.ko
 
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
+BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+VENDOR_KERNEL_MODULES := $(sort $(BOARD_VENDOR_KERNEL_MODULES_LOAD) $(BOOT_KERNEL_MODULES) \
+    gps_pwr.ko \
+    gps_scp.ko \
+    iommu_engine.ko \
+    met.ko \
+    met_backlight_api.ko \
+    met_emi_api.ko \
+    met_gpu_adv_api.ko \
+    met_gpu_api.ko \
+    met_gpueb_api.ko \
+    met_ipi_api.ko \
+    met_mcupm_api.ko \
+    met_scmi_api.ko \
+    met_sspm_api.ko \
+    met_vcore_api.ko \
+    mi_gps_pwr.ko \
+    pmsr_v3.ko \
+    scheduler_ext.ko \
+    tui-common.ko)
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
