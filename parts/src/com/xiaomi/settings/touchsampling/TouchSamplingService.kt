@@ -88,6 +88,8 @@ class TouchSamplingService : Service() {
         if (mHandler != null) {
             mHandler!!.removeCallbacksAndMessages(null)
         }
+
+        applyTouchSamplingRate(0)
     }
 
     override fun onBind(intent: Intent): IBinder? {
@@ -103,7 +105,7 @@ class TouchSamplingService : Service() {
             )
             mTouchFeature = ITouchFeature.Stub.asInterface(binder)
         } catch (e: Exception) {
-            // Silent catch
+            Log.e(TAG, "Failed to initialize ITouchFeature", e)
         }
     }
 
@@ -170,10 +172,17 @@ class TouchSamplingService : Service() {
             // Avoid reapplying the same state repeatedly
             if (mLastAppliedState == state) return
 
-            if (mTouchFeature != null) {
-                // A/B test: super report (202) only. Skip game mode (0), active (1),
-                // tolerance (3), up threshold (2) and edge filter (7).
-                mTouchFeature!!.setTouchMode(0, 202, state)
+            if (mTouchFeature == null) {
+                initTouchFeature()
+            }
+            val touchFeature = mTouchFeature ?: return
+
+            if (state == 1) {
+                touchFeature.setTouchMode(0, TOUCH_GAME_MODE, 1)
+                touchFeature.setTouchMode(0, TOUCH_SUPER_REPORT, 1)
+            } else {
+                touchFeature.setTouchMode(0, TOUCH_SUPER_REPORT, 0)
+                touchFeature.setTouchMode(0, TOUCH_GAME_MODE, 0)
             }
             mLastAppliedState = state
         } catch (e: Exception) {
@@ -225,5 +234,6 @@ class TouchSamplingService : Service() {
         private const val TAG = "TouchSamplingService"
         private val DEBUG = Log.isLoggable(TAG, Log.DEBUG)
         private const val TOUCH_GAME_MODE = 0
+        private const val TOUCH_SUPER_REPORT = 202
     }
 }
