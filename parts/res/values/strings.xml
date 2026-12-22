@@ -139,8 +139,33 @@
 
     <!-- Xiaomi Parts Hub -->
     <string name="xiaomi_parts_title">Xiaomi Parts</string>
-    <string name="xiaomi_parts_summary">Back Light, Game Bar, Touch Sampling, Charging Control and Core Control</string>
+    <string name="xiaomi_parts_summary">Back Light, Game Bar, Touch Sampling, Charging Control, Core Control and Kernel Manager</string>
     <string name="parts_settings_category_title">ilystack27</string>
+
+    <!-- Kernel Manager -->
+    <string name="kernel_manager_title">Kernel Manager</string>
+    <string name="kernel_manager_summary">Control CPU and GPU frequency and governor</string>
+    <string name="current_frequency">Current frequency</string>
+    <string name="minimum_frequency">Minimum frequency</string>
+    <string name="maximum_frequency">Maximum frequency</string>
+    <string name="governor">Governor</string>
+    <string name="usage">Usage</string>
+    <string name="gpu">GPU</string>
+    <string name="general">General</string>
+    <string name="apply_on_boot">Apply on boot</string>
+    <string name="apply_on_boot_summary">Reapply your saved CPU and GPU settings after every reboot</string>
+    <string name="reset_to_defaults">Reset to defaults</string>
+    <string name="reset_dialog_title">Reset to defaults?</string>
+    <string name="reset_dialog_text">Restore the values captured before your first change.</string>
+    <string name="reset">Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="frequency_range_error">Minimum frequency cannot exceed maximum</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="not_writable">Not writable on this kernel</string>
+    <string name="frequency_list_unavailable">Frequency list unavailable</string>
+    <string name="governor_list_unavailable">Governor list unavailable</string>
+    <string name="no_defaults">No defaults captured yet</string>
+    <string name="no_interfaces">No controllable kernel interfaces found</string>
 
     <!-- RGB Light Settings -->
     <string name="light_settings_title">Back Light Effects</string>

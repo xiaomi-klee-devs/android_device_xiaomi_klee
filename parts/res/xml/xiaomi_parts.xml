@@ -35,6 +35,12 @@
             android:summary="@string/charging_control_summary"
             android:icon="@drawable/ic_charging_control" />
 
+        <Preference
+            android:key="parts_kernel_manager"
+            android:title="@string/kernel_manager_title"
+            android:summary="@string/kernel_manager_summary"
+            android:icon="@drawable/ic_kernel" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

@@ -45,6 +45,8 @@ allow system_app sysfs_batteryinfo:lnk_file read;
 allow system_app vendor_sysfs_chargecontrol:file rw_file_perms;
 
 # Kernel Manager
+allow system_app sysfs_devices_system_cpu:dir search;
+allow system_app sysfs_devices_system_cpu:lnk_file read;
 allow system_app sysfs_devices_system_cpu:file rw_file_perms;
 r_dir_file(system_app, sysfs_gpu)
 allow system_app sysfs_gpu:file rw_file_perms;

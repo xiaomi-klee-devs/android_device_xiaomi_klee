@@ -1,4 +1,4 @@
-package com.android.klee.kernelmanager.boot
+package com.xiaomi.settings.kernelmanager.boot
 
 import android.content.BroadcastReceiver
 import android.content.Context

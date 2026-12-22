@@ -198,5 +198,25 @@
             </intent-filter>
         </receiver>
 
+        <!-- ====================================================== -->
+        <!-- Kernel Manager — Get called by XiaomiPartsFragment    -->
+        <!-- ====================================================== -->
+        <activity
+            android:name=".kernelmanager.KernelManagerActivity"
+            android:label="@string/kernel_manager_title"
+            android:theme="@style/Theme.SubSettingsBase"
+            android:exported="false" />
+
+        <receiver
+            android:name=".kernelmanager.boot.BootReceiver"
+            android:directBootAware="true"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
     </application>
 </manifest>

@@ -1,9 +1,9 @@
-package com.android.klee.kernelmanager.boot
+package com.xiaomi.settings.kernelmanager.boot
 
 import android.content.Context
 import android.util.Log
-import com.android.klee.kernelmanager.data.KernelRepository
-import com.android.klee.kernelmanager.data.WriteResult
+import com.xiaomi.settings.kernelmanager.data.KernelRepository
+import com.xiaomi.settings.kernelmanager.data.WriteResult
 
 private const val TAG = "KernelManager"
 

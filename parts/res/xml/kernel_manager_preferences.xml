@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="kernel_apply_on_boot"
+        android:title="@string/apply_on_boot"
+        android:summary="@string/apply_on_boot_summary"
+        android:defaultValue="false" />
+
+</PreferenceScreen>

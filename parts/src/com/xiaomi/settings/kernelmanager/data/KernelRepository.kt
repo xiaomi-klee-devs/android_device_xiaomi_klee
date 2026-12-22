@@ -1,4 +1,4 @@
-package com.android.klee.kernelmanager.data
+package com.xiaomi.settings.kernelmanager.data
 
 import android.content.Context
 import android.util.Log
