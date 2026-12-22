@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kernel Manager configuration for klee (POCO X8 Pro / Redmi Turbo 5,
+    MT6899 / Dimensity 8500-Ultra)
+
+    CPU topology verified on device:
+      - policy0 (cpu0-3), policy4 (cpu4-6), policy7 (cpu7)
+        (configs/powerhint.json, rootdir/etc/init.mt6899.power.rc)
+
+    GPU path verified on device:
+      - Mali devfreq at
+        /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali
+        (rootdir/etc/init.mt6899.power.rc)
+      - GED gpu_loading at /sys/module/ged/parameters/gpu_loading
+
+    GPU values below are the 49-step 260000-1508000 kHz OPP table read from
+    the device's live available_frequencies. They are a fallback only; the app
+    prefers the kernel's live available_frequencies. GED and the power HAL use
+    /proc/gpufreqv2/fix_target_opp_index and gpu_boost_level, so they may
+    override devfreq limits. The app disables GPU controls when min_freq and
+    max_freq are not writable.
+-->
+<kernel-manager>
+    <cpu
+        id="little"
+        group="Little CPU"
+        cpuIds="0-3"
+        node="/sys/devices/system/cpu/cpufreq/policy0" />
+
+    <cpu
+        id="mid"
+        group="Mid CPU"
+        cpuIds="4-6"
+        node="/sys/devices/system/cpu/cpufreq/policy4" />
+
+    <cpu
+        id="big"
+        group="Big CPU"
+        cpuIds="7"
+        node="/sys/devices/system/cpu/cpufreq/policy7" />
+
+    <gpu
+        node="/sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali"
+        currentNode="/sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/cur_freq"
+        usageNode="/sys/module/ged/parameters/gpu_loading"
+        frequencyMultiplier="1000"
+        values="260000,286000,312000,338000,364000,390000,416000,442000,468000,494000,520000,546000,572000,598000,624000,650000,676000,702000,728000,754000,780000,806000,832000,858000,884000,910000,936000,962000,988000,1014000,1040000,1066000,1092000,1118000,1144000,1170000,1196000,1222000,1248000,1274000,1300000,1326000,1352000,1378000,1404000,1430000,1456000,1482000,1508000" />
+</kernel-manager>

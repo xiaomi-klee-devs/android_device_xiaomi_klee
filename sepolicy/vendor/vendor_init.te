@@ -3,6 +3,10 @@ set_prop(vendor_init, vendor_batterysecret_prop)
 set_prop(vendor_init, vendor_displayfeature_prop)
 set_prop(vendor_init, vendor_fingerprint_prop)
 
+# Kernel Manager
+allow vendor_init sysfs_devices_system_cpu:file setattr;
+allow vendor_init sysfs_gpu:file setattr;
+
 allow vendor_init miev_dev:chr_file getattr;
 allow vendor_init migt_dev:chr_file getattr;
 allow vendor_init vendor_touchfeature_device:chr_file getattr;

@@ -119,6 +119,9 @@ genfscon sysfs /devices/virtual/touch/touch_dev/touch_irq_no u:object_r:sysfs_to
 # USB
 genfscon sysfs /devices/platform/rt-pd-manager/typec/port0                         u:object_r:sysfs_usb_nonplat:s0
 
+# Kernel Manager
+genfscon sysfs /devices/platform/soc/13000000.mali/devfreq/13000000.mali u:object_r:sysfs_gpu:s0
+
 # Vibrator
 genfscon sysfs /devices/platform/11d00000.i2c/i2c-0/0-005a                         u:object_r:sysfs_vibrator:s0
 genfscon sysfs /devices/platform/11d00000.i2c/i2c-0/0-006b                         u:object_r:sysfs_vibrator:s0

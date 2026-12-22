@@ -937,6 +937,24 @@ on boot
     chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
     chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
     chmod 0660 /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
+    chmod 0660 /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
+    chown system system /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/min_freq
+    chmod 0660 /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/min_freq
+    chown system system /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/max_freq
+    chmod 0660 /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/max_freq
     chown root   system /sys/kernel/debug/binder/transaction_log_enable
     chown root   system /sys/kernel/debug/binder/perf_evalue
     chown system system /sys/devices/system/cpu/rq-stats/htasks_thresh
@@ -1160,6 +1178,10 @@ on property:sys.boot_completed=1
     write /sys/block/dm-3/queue/read_ahead_kb 128
     write /sys/block/dm-4/queue/read_ahead_kb 128
     write /sys/block/dm-5/queue/read_ahead_kb 128
+    chown system system /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/min_freq
+    chmod 0660 /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/min_freq
+    chown system system /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/max_freq
+    chmod 0660 /sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/max_freq
 
 on property:sys.boot_completed=1
     restart android-hardware-media-c2-hal
