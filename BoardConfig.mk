@@ -317,6 +317,3 @@ BOARD_AVB_VENDOR_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 # Inherit the proprietary files
 include vendor/xiaomi/klee/BoardConfigVendor.mk
 -include device/xiaomi/klee-miuicamera/BoardConfig.mk
-
-# Halcyon build flags
-TARGET_SUPPORT_FASTBOOT_UPDATE := true

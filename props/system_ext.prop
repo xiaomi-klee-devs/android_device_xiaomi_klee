@@ -35,6 +35,3 @@ remote_provisioning.hostname.default=remoteprovisioning.googleapis.com
 remote_provisioning.hostname.strongbox=remoteprovisioning.googleapis.com
 remote_provisioning.connect_timeout_millis=2000
 remote_provisioning.download_csr_timeout_millis=10000
-
-# Halcyon
-ro.halcyon.soc.marketname=Mediatek Dimensity 8500 Ultra
