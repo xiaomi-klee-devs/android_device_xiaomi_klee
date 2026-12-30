@@ -16,6 +16,7 @@ $(call inherit-product, device/xiaomi/klee/device.mk)
 
 # Pixel build flags
 SHINKAI_MAINTAINER := kylieeXD
+SHINKAI_MAINTAINER_URL := https://github.com/kylieeXD
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 TARGET_ENABLE_FP_OVERRIDE := false
 
