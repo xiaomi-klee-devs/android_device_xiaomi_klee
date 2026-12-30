@@ -13,3 +13,12 @@ cc_library_shared {
         "libutils",
     ]
 }
+
+cc_library_shared {
+    name: "libudf_shim",
+    vendor: true,
+    srcs: ["libudf_shim.cpp"],
+    shared_libs: [
+        "libunwindstack",
+    ],
+}

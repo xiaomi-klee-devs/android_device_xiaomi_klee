@@ -9,7 +9,7 @@
 cc_defaults {
     name: "klee_audio_parameter_parser_defaults",
     defaults: [
-        "latest_android_hardware_audio_core_ndk_shared",
+        "system_android_hardware_audio_core_ndk_shared",
     ],
 
     shared_libs: [

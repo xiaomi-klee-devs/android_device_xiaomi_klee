@@ -1,19 +1,19 @@
-From 7733a26f573a48a9d8acd6d7f44a7794c793d9f7 Mon Sep 17 00:00:00 2001
+From 7980cd2cfe647cbe045b2955debb1a405932691f Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
-Date: Thu, 6 Mar 2025 19:27:12 +0530
+Date: Wed, 30 Dec 2026 07:34:02 +0000
 Subject: [PATCH] ImsService: Export receivers that aren't exclusively
  registered for system broadcasts
 
+Change-Id: I86733ea79f5ff2698598f0920740b4795368a435
 ---
  smali/com/mediatek/ims/ImsConfigManager.smali               | 6 ++++--
- smali/com/mediatek/ims/MtkSuppServExt.smali                 | 6 ++++--
  .../mediatek/ims/config/internal/ImsConfigController.smali  | 6 ++++--
  smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali     | 6 ++++--
  .../com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali | 6 ++++--
  smali/com/mediatek/wfo/impl/MwiService.smali                | 6 ++++--
  smali/com/mediatek/wfo/impl/WfcHandler.smali                | 6 ++++--
  smali/com/mediatek/wfo/impl/WifiPdnHandler.smali            | 6 ++++--
- 8 files changed, 32 insertions(+), 16 deletions(-)
+ 7 files changed, 28 insertions(+), 14 deletions(-)
 
 diff --git a/smali/com/mediatek/ims/ImsConfigManager.smali b/smali/com/mediatek/ims/ImsConfigManager.smali
 index 9a9640f..0012455 100644
@@ -39,35 +39,11 @@ index 9a9640f..0012455 100644
  
      .line 151
      return-void
-diff --git a/smali/com/mediatek/ims/MtkSuppServExt.smali b/smali/com/mediatek/ims/MtkSuppServExt.smali
-index f0d0906..d480e0e 100644
---- a/smali/com/mediatek/ims/MtkSuppServExt.smali
-+++ b/smali/com/mediatek/ims/MtkSuppServExt.smali
-@@ -1545,7 +1545,7 @@
- .end method
- 
- .method private registerBroadcastReceiver()V
--    .locals 3
-+    .locals 4
- 
-     .line 465
-     new-instance v0, Landroid/content/IntentFilter;
-@@ -1578,7 +1578,9 @@
- 
-     iget-object v2, p0, Lcom/mediatek/ims/MtkSuppServExt;->mBroadcastReceiver:Landroid/content/BroadcastReceiver;
- 
--    invoke-virtual {v1, v2, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
-+    const/4 v3, 0x2
-+
-+    invoke-virtual {v1, v2, v0, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
- 
-     .line 472
-     iget-object v1, p0, Lcom/mediatek/ims/MtkSuppServExt;->mContext:Landroid/content/Context;
 diff --git a/smali/com/mediatek/ims/config/internal/ImsConfigController.smali b/smali/com/mediatek/ims/config/internal/ImsConfigController.smali
-index 7800e3d..e6b5f5e 100644
+index a18e652..4e5e7e7 100644
 --- a/smali/com/mediatek/ims/config/internal/ImsConfigController.smali
 +++ b/smali/com/mediatek/ims/config/internal/ImsConfigController.smali
-@@ -267,7 +267,7 @@
+@@ -265,7 +265,7 @@
  .end method
  
  .method public constructor <init>(Landroid/content/Context;ILcom/mediatek/ims/ril/ImsCommandsInterface;)V
@@ -76,7 +52,7 @@ index 7800e3d..e6b5f5e 100644
      .param p1, "context"    # Landroid/content/Context;
      .param p2, "phoneId"    # I
      .param p3, "imsRilAdapter"    # Lcom/mediatek/ims/ril/ImsCommandsInterface;
-@@ -514,7 +514,9 @@
+@@ -512,7 +512,9 @@
  
      iget-object v5, p0, Lcom/mediatek/ims/config/internal/ImsConfigController;->mReceiver:Landroid/content/BroadcastReceiver;
  
@@ -88,10 +64,10 @@ index 7800e3d..e6b5f5e 100644
      .line 153
      iget-object v4, p0, Lcom/mediatek/ims/config/internal/ImsConfigController;->mRilAdapter:Lcom/mediatek/ims/ril/ImsCommandsInterface;
 diff --git a/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali b/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali
-index 566d92e..f9fb1f7 100644
+index 78458d3..57d86e6 100644
 --- a/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali
 +++ b/smali/com/mediatek/ims/internal/ImsVTProviderUtil.smali
-@@ -1972,7 +1972,7 @@
+@@ -1959,7 +1959,7 @@
  .end method
  
  .method public setContextAndInitRefVTPInternal(Landroid/content/Context;)V
@@ -99,8 +75,8 @@ index 566d92e..f9fb1f7 100644
 +    .locals 5
      .param p1, "context"    # Landroid/content/Context;
  
-     .line 860
-@@ -2055,7 +2055,9 @@
+     .line 858
+@@ -2042,7 +2042,9 @@
  
      iget-object v3, p0, Lcom/mediatek/ims/internal/ImsVTProviderUtil;->mFeatureValueReceiver:Lcom/mediatek/ims/internal/ImsVTProviderUtil$FeatureValueReceiver;
  
@@ -109,7 +85,7 @@ index 566d92e..f9fb1f7 100644
 +
 +    invoke-virtual {v2, v3, v0, v4}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
  
-     .line 878
+     .line 876
      .end local v0    # "filter":Landroid/content/IntentFilter;
 diff --git a/smali/com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali b/smali/com/mediatek/ims/rcs/MtkRcsCapabilityExchangeImpl.smali
 index aab7b89..2b0383c 100644
@@ -136,10 +112,10 @@ index aab7b89..2b0383c 100644
      goto :goto_0
  
 diff --git a/smali/com/mediatek/wfo/impl/MwiService.smali b/smali/com/mediatek/wfo/impl/MwiService.smali
-index e30abc9..2da05d4 100644
+index 95f96bd..431b35e 100644
 --- a/smali/com/mediatek/wfo/impl/MwiService.smali
 +++ b/smali/com/mediatek/wfo/impl/MwiService.smali
-@@ -132,7 +132,7 @@
+@@ -142,7 +142,7 @@
  .end method
  
  .method public constructor <init>(Landroid/content/Context;)V
@@ -147,35 +123,32 @@ index e30abc9..2da05d4 100644
 +    .locals 9
      .param p1, "context"    # Landroid/content/Context;
  
-     .line 90
-@@ -348,10 +348,12 @@
- 
-     invoke-virtual {v2, v3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
- 
-+    const/4 v8, 0x2
-+
-     .line 123
+     .line 93
+@@ -380,7 +380,9 @@
+     .line 128
      iget-object v3, p0, Lcom/mediatek/wfo/impl/MwiService;->mMultiSimConfigChangedReceiver:Landroid/content/BroadcastReceiver;
  
 -    invoke-virtual {p1, v3, v2}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
++    const/4 v8, 0x2
++
 +    invoke-virtual {p1, v3, v2, v8}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
  
-     .line 125
+     .line 130
      .end local v2    # "multiSimConfigChanged":Landroid/content/IntentFilter;
 diff --git a/smali/com/mediatek/wfo/impl/WfcHandler.smali b/smali/com/mediatek/wfo/impl/WfcHandler.smali
-index 3ba700a..d79d719 100644
+index 061546e..750d838 100644
 --- a/smali/com/mediatek/wfo/impl/WfcHandler.smali
 +++ b/smali/com/mediatek/wfo/impl/WfcHandler.smali
-@@ -3304,7 +3304,7 @@
+@@ -3172,7 +3172,7 @@
  .end method
  
  .method private registerForBroadcast()V
 -    .locals 3
 +    .locals 4
  
-     .line 580
+     .line 551
      new-instance v0, Landroid/content/IntentFilter;
-@@ -3342,7 +3342,9 @@
+@@ -3210,7 +3210,9 @@
  
      iget-object v2, p0, Lcom/mediatek/wfo/impl/WfcHandler;->mReceiver:Landroid/content/BroadcastReceiver;
  
@@ -184,31 +157,31 @@ index 3ba700a..d79d719 100644
 +
 +    invoke-virtual {v1, v2, v0, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
  
-     .line 592
+     .line 560
      return-void
 diff --git a/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali b/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali
-index 93585a0..6a5b536 100644
+index 872fa65..7a9f34d 100644
 --- a/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali
 +++ b/smali/com/mediatek/wfo/impl/WifiPdnHandler.smali
-@@ -3557,7 +3557,7 @@
+@@ -3485,7 +3485,7 @@
  .end method
  
  .method private registerForBroadcast()V
 -    .locals 3
 +    .locals 4
  
-     .line 781
+     .line 776
      new-instance v0, Landroid/content/IntentFilter;
-@@ -3595,7 +3595,9 @@
+@@ -3523,7 +3523,9 @@
  
      iget-object v2, p0, Lcom/mediatek/wfo/impl/WifiPdnHandler;->mReceiver:Landroid/content/BroadcastReceiver;
  
 -    invoke-virtual {v1, v2, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
 +    const/4 v3, 0x2
 +
-+    invoke-virtual {v1, v2, v0, v3 }, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
++    invoke-virtual {v1, v2, v0, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
  
-     .line 788
+     .line 783
      return-void
 -- 
 2.43.0
