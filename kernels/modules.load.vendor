@@ -200,7 +200,6 @@ mtk_perf_ioctl_magt.ko
 clk-disable-unused.ko
 mtk-pm-domain-disable-unused.ko
 mtk-mmdvfs-v3-start.ko
-pgboost.ko
 mtk_mbraink.ko
 haptic.ko
 aac_haptic.ko
@@ -213,7 +212,6 @@ mtk_game.ko
 game.ko
 frs.ko
 task_turbo_v.ko
-hbt.ko
 mtk_c2ps.ko
 c2ps_perf_ioctl.ko
 xm_power.ko

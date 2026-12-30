@@ -147,6 +147,7 @@ VENDOR_KERNEL_MODULES := $(sort $(BOARD_VENDOR_KERNEL_MODULES_LOAD) $(BOOT_KERNE
     met_sspm_api.ko \
     met_vcore_api.ko \
     mi_gps_pwr.ko \
+    page_pool.ko \
     pmsr_v3.ko \
     scheduler_ext.ko \
     tui-common.ko)

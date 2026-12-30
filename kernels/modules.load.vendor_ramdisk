@@ -1,7 +1,6 @@
 mrdump.ko
 aee_aed.ko
 monitor_hang.ko
-mkp.ko
 dbgtop-drm.ko
 irq-dbg.ko
 mtk_sync.ko

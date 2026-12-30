@@ -1,7 +1,7 @@
-gzvm.ko
 kheaders.ko
+crc-ccitt.ko
+gnss.ko
 zsmalloc.ko
-libarc4.ko
 virtio_pci_modern_dev.ko
 virtio_pci_legacy_dev.ko
 virtio_pci.ko
@@ -40,7 +40,6 @@ cdc-acm.ko
 usbserial.ko
 ftdi_sio.ko
 ptp.ko
-ptp_kvm.ko
 pps_core.ko
 hci_uart.ko
 btsdio.ko
@@ -48,7 +47,6 @@ btbcm.ko
 btqca.ko
 8021q.ko
 vmw_vsock_virtio_transport.ko
-tls.ko
 can.ko
 can-raw.ko
 can-bcm.ko
@@ -59,7 +57,6 @@ hidp.ko
 l2tp_core.ko
 l2tp_ppp.ko
 tipc.ko
-diag.ko
 rfkill.ko
 9pnet.ko
 9pnet_fd.ko
