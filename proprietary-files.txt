@@ -263,6 +263,10 @@ vendor/bin/batterysecret
 # Bluetooth
 vendor/lib64/libbluetooth_mtk.so
 vendor/lib64/libbluetooth_mtk_pure.so
+vendor/etc/aidl/le_audio/aidl_audio_set_configurations.bfbs
+vendor/etc/aidl/le_audio/aidl_audio_set_configurations.json
+vendor/etc/aidl/le_audio/aidl_audio_set_scenarios.bfbs
+vendor/etc/aidl/le_audio/aidl_audio_set_scenarios.json
 vendor/lib64/libbt-vendor.so
 vendor/lib64/android.hardware.bluetooth.audio-impl-mediatek.so
 vendor/lib64/libbluetooth_audio_session_aidl_mtk.so
@@ -451,6 +455,9 @@ vendor/lib64/hw/vendor.mediatek.hardware.camera.isphal_aidl@1.0-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.uieventservice_aidl@1.0-impl.so
 vendor/lib64/immunesystem.db.sqlite3.so
 vendor/lib64/lib3a.ae.pipe.so
+odm/data/model/realesr_ai_lite.minn
+odm/lib64/libmiocr.so
+vendor/lib64/com.xiaomi.xmxmessage2center.so
 vendor/lib64/lib3a.custom.shading.flow.so
 vendor/lib64/libAF.so
 vendor/lib64/libAIHDIcon.so
