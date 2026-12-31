@@ -18,7 +18,6 @@ $(call inherit-product, device/xiaomi/klee/device.mk)
 SHINKAI_MAINTAINER := kylieeXD
 SHINKAI_MAINTAINER_URL := https://github.com/kylieeXD
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
-TARGET_ENABLE_FP_OVERRIDE := false
 
 # Device manufacturer
 PRODUCT_DEVICE := klee
