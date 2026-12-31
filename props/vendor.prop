@@ -216,7 +216,7 @@ ro.vendor.arm.gralloc.shared_access_usage_mask=0x50000000
 ro.vendor.mtk.gpud.mm.fbc.disable=false
 ro.vendor.mtk_aal_support=1
 ro.vendor.mtk_aod_support=1
-ro.vendor.mml.mtk_mml_support=1
+ro.vendor.mml.mtk_mml_support=0
 ro.vendor.mtk_ovl_bringup=0
 ro.vendor.composer_version=3.3
 
