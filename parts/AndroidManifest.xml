@@ -51,22 +51,12 @@
             android:name=".display.AutoHbmService"
             android:exported="false" />
 
-        <!-- High Brightness Mode -->
+        <!-- High Brightness Mode — Called by XiaomiPartsFragment -->
         <activity
             android:name=".display.HbmActivity"
             android:label="@string/hbm_title"
-            android:exported="true">
-            <intent-filter android:priority="1">
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.display" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/hbm_summary" />
-        </activity>
+            android:theme="@style/Theme.SubSettingsBase"
+            android:exported="false" />
 
         <service
             android:name=".display.HbmTileService"

@@ -139,7 +139,7 @@
 
     <!-- Xiaomi Parts Hub -->
     <string name="xiaomi_parts_title">Xiaomi Parts</string>
-    <string name="xiaomi_parts_summary">Back Light, Game Bar, Touch Sampling, Charging Control, Core Control and Kernel Manager</string>
+    <string name="xiaomi_parts_summary">Back Light, Game Bar, Touch Sampling, Charging Control, Core Control, Kernel Manager and High Brightness Mode</string>
     <string name="parts_settings_category_title">a2FzaWgK</string>
 
     <!-- Kernel Manager -->

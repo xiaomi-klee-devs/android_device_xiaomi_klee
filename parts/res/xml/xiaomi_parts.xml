@@ -41,6 +41,12 @@
             android:summary="@string/kernel_manager_summary"
             android:icon="@drawable/ic_kernel" />
 
+        <Preference
+            android:key="parts_hbm"
+            android:title="@string/hbm_title"
+            android:summary="@string/hbm_summary"
+            android:icon="@drawable/ic_hbm" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>
