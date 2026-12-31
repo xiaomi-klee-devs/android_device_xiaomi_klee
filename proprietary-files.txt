@@ -365,6 +365,8 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.rearbokehpreview.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.videofilter.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.warprotate.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.watermark.so
+odm/lib64/camera/plugins/com.xiaomi.plugin.watermarkV2.so
+odm/lib64/libpendant_wrapper.so
 odm/lib64/camera/preloadplugins/com.xiaomi.plugin.hwhalproc.so
 odm/lib64/camera/preloadplugins/com.xiaomi.plugin.hwproc.so
 odm/lib64/camera/preloadplugins/com.xiaomi.plugin.hwstream.so
@@ -1158,6 +1160,7 @@ odm/etc/camera/xiaomi/dualbokehpreview.json
 odm/etc/camera/xiaomi/dualbokehsnapshot.json
 odm/etc/camera/xiaomi/ecoMetaExtension.json
 odm/etc/camera/xiaomi/ecoMetaExtensionExt.json
+odm/etc/camera/xiaomi/miaplugintrimconfig.json
 odm/etc/camera/xiaomi/ecoMetaInfo.json
 odm/etc/camera/xiaomi/ecoModeconfig.json
 odm/etc/camera/xiaomi/ecoTrdCustomSwitch.json

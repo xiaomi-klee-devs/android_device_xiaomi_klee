@@ -262,6 +262,7 @@ blob_fixups: blob_fixups_user_type = {
      'vendor/lib64/mt6899/libneuron_adapter_mgvi.so',
      'odm/lib64/libMiVideoFilter.so',
      'odm/lib64/libAncHumanPreviewBokeh.so',
+     'odm/lib64/libpendant_wrapper.so',
      ): blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')
         .clear_symbol_version('AHardwareBuffer_createFromHandle')
