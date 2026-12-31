@@ -150,7 +150,6 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libaudiobase.so'),
     (
         'vendor/bin/hw/mt6899/android.hardware.graphics.allocator-V2-service-mediatek.mt6899',
-        'vendor/lib64/libaimemc.so',
         'vendor/lib64/libgpud.so',
         'vendor/lib64/mt6899/libmtkcam_grallocutils.so',
         'vendor/lib64/libmtkcam_grallocutils_aidlv2helper.so',
@@ -163,7 +162,10 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so',
     ): blob_fixup()
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
-    'vendor/lib64/libcodec2_fsr.so': blob_fixup()
+    (
+        'vendor/lib64/libaimemc.so',
+        'vendor/lib64/libcodec2_fsr.so',
+    ): blob_fixup()
         .call(blob_fixup_graphic_buffer_size)
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
     (
@@ -215,10 +217,14 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libcodec2_hal_common.so', 'libcodec2_hal_common_prebuilt.so')
         .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common_prebuilt.so')
         .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk_prebuilt.so'),
-    (
-        'vendor/lib64/libcodec2_vpp_AIMEMC_plugin.so',
-        'vendor/lib64/libcodec2_vpp_AISR_plugin.so',
-    ): blob_fixup()
+    'vendor/lib64/libcodec2_vpp_AIMEMC_plugin.so': blob_fixup()
+        .call(blob_fixup_graphic_buffer_size)
+        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
+        .replace_needed('libcodec2_aidl.so', 'libcodec2_aidl_prebuilt.so')
+        .replace_needed('libcodec2_hal_common.so', 'libcodec2_hal_common_prebuilt.so')
+        .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common_prebuilt.so')
+        .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk_prebuilt.so'),
+    'vendor/lib64/libcodec2_vpp_AISR_plugin.so': blob_fixup()
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
         .replace_needed('libcodec2_aidl.so', 'libcodec2_aidl_prebuilt.so')
         .replace_needed('libcodec2_hal_common.so', 'libcodec2_hal_common_prebuilt.so')
@@ -242,7 +248,11 @@ blob_fixups: blob_fixups_user_type = {
      'vendor/lib64/libcom.xiaomi.grallocutils.so',
      'vendor/lib64/libmicamera_adapter.so',
      'vendor/lib64/mt6899/libmtkcam_hal_core_device.so',
-     'odm/lib64/camera/dynamicplugins/com.xiaomi.plugin.filter.so'): blob_fixup()
+     'vendor/lib64/libcodec2_vndk_prebuilt.so',
+     'odm/lib64/camera/dynamicplugins/com.xiaomi.plugin.filter.so',
+     'odm/lib64/camera/plugins/com.xiaomi.plugin.watermarkV2.so',
+     'odm/lib64/camera/plugins/com.xiaomi.plugin.rearbokehpreview.so',
+     'odm/lib64/camera/plugins/com.xiaomi.plugin.jiiganfrontbokehstream.so'): blob_fixup()
         .call(blob_fixup_graphic_buffer_size),
     'vendor/lib64/libmicamera_hal_core.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
