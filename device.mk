@@ -119,6 +119,7 @@ PRODUCT_PACKAGES += \
     audio_policy.stub \
     audio.r_submix.default \
     audio.usbv2.default \
+    libalsautilsv2_mtk \
     android.hardware.audio.parameter_parser.mtk_service
 
 PRODUCT_PACKAGES += \
