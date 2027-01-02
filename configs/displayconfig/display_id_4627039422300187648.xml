@@ -45,4 +45,24 @@
             </point>
         </sdrHdrRatioMap>
     </hdrBrightnessConfig>
+    <ambientBrightnessChangeThresholds>
+        <brighteningThresholds>
+            <minimum>5</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold>
+                    <percentage>10</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </brighteningThresholds>
+        <darkeningThresholds>
+            <minimum>5</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold>
+                    <percentage>20</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </darkeningThresholds>
+    </ambientBrightnessChangeThresholds>
 </displayConfiguration>
